@@ -77,7 +77,24 @@ La web no usa estilos ni scripts en línea: la cabecera `Content-Security-Policy
 propios y Google Fonts. Para dar estilo a algo nuevo, agregar una clase en `sitio.css` en lugar de
 `style="..."`.
 
-## Publicarla en internet
+## Publicarla en GitHub Pages
+
+GitHub Pages no ejecuta Python, así que la web se "congela" con Frozen-Flask: `freeze.py` visita cada
+página y guarda el HTML en `build/` junto con `static/` y un `404.html`.
+
+```bash
+.venv/bin/python freeze.py                                    # genera build/
+.venv/bin/python -m http.server -d build 8081                 # para mirarla (con FREEZER_BASE_URL=http://localhost:8081/)
+```
+
+El workflow `.github/workflows/pages.yml` hace esto solo en cada push a `main`: corre los tests, congela
+la web y la publica en https://brianmalavenda.github.io/web-digitalizador/. Hay que activarlo una vez en
+**Settings → Pages → Build and deployment → Source: GitHub Actions**.
+
+En GitHub Pages no se pueden mandar cabeceras propias, así que la `Content-Security-Policy` y las otras
+cabeceras de seguridad solo están en la versión con Docker.
+
+## Publicarla en un servidor propio
 
 Detrás del proxy del servidor (Nginx, Caddy, Traefik…) apuntando a `http://localhost:8080`, que es quien
 pone el HTTPS. La web no guarda datos ni tiene formularios, así que no necesita nada más.

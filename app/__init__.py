@@ -35,19 +35,21 @@ def create_app() -> Flask:
     def ecosistema():
         return render_template("ecosistema.html")
 
-    @app.get("/android")
+    # Con la barra final, al congelar el sitio (freeze.py) cada página queda en <página>/index.html,
+    # que GitHub Pages sirve como HTML. Flask redirige solo /android a /android/.
+    @app.get("/android/")
     def android():
         return render_template("android.html")
 
-    @app.get("/escritorio")
+    @app.get("/escritorio/")
     def escritorio():
         return render_template("escritorio.html")
 
-    @app.get("/hemeroteca")
+    @app.get("/hemeroteca/")
     def hemeroteca():
         return render_template("hemeroteca.html")
 
-    @app.get("/fundamentos")
+    @app.get("/fundamentos/")
     def fundamentos():
         return render_template("fundamentos.html")
 

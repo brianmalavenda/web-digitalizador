@@ -2,7 +2,14 @@ import pytest
 
 from app import PAGINAS, create_app
 
-RUTAS = {"ecosistema": "/", "android": "/android", "escritorio": "/escritorio", "hemeroteca": "/hemeroteca", "fundamentos": "/fundamentos"}
+RUTAS = {"ecosistema": "/", "android": "/android/", "escritorio": "/escritorio/", "hemeroteca": "/hemeroteca/", "fundamentos": "/fundamentos/"}
+
+
+@pytest.mark.parametrize("ruta", ["/android", "/escritorio", "/hemeroteca", "/fundamentos"])
+def test_las_rutas_sin_barra_final_redirigen(cliente, ruta):
+    r = cliente.get(ruta)
+    assert r.status_code == 308
+    assert r.headers["Location"].endswith(ruta + "/")
 
 
 @pytest.fixture
@@ -28,7 +35,7 @@ def test_los_enlaces_entre_paginas_no_usan_almohadilla(cliente):
 
 
 def test_las_capturas_de_la_hemeroteca_existen(cliente):
-    html = cliente.get("/hemeroteca").get_data(as_text=True)
+    html = cliente.get("/hemeroteca/").get_data(as_text=True)
     for captura in ("catalogo", "existencias", "comparar", "cobertura"):
         url = f"/static/img/capturas/{captura}.webp"
         assert url in html
@@ -58,7 +65,7 @@ def test_cabeceras_de_seguridad(cliente):
 
 def test_las_capturas_de_la_app_android_existen(cliente):
     import re
-    html = cliente.get("/android").get_data(as_text=True)
+    html = cliente.get("/android/").get_data(as_text=True)
     urls = set(re.findall(r'src="(/static/img/android/[^"]+)"', html))
     assert len(urls) >= 12
     for url in urls:

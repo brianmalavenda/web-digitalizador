@@ -1,0 +1,292 @@
+{% extends "base.html" %}
+{% block titulo %}App de escritorio{% endblock %}
+{% block contenido %}
+<header class="band top">
+<div class="wrap">
+  <p class="crumb"><a href="{{ url_for('ecosistema') }}">Ecosistema</a> › App de escritorio</p>
+  <h1>Digitalizador de textos en papel</h1>
+  <p class="lede">Convierte las fotos de un diario histórico en texto ordenado por notas, listo para leer, buscar y clasificar. Primero se ordenan las fotos de cada día, después la IA de Google Gemini transcribe cada página a un archivo Markdown.</p>
+  <p class="meta">Programa para Windows 10 y 11 · diciembre de 2026</p>
+
+  <div class="route" aria-label="Recorrido del material">
+    <div class="stop">
+      <svg viewBox="0 0 200 120" role="img" aria-label="Fotos sueltas renombradas en orden">
+        <g fill="var(--bg)" stroke="var(--soft)">
+          <rect x="22" y="24" width="64" height="84" rx="2" transform="rotate(-8 54 66)"/>
+          <rect x="44" y="18" width="64" height="84" rx="2" transform="rotate(4 76 60)"/>
+          <rect x="70" y="14" width="64" height="84" rx="2"/>
+        </g>
+        <g stroke="var(--soft)" stroke-width="2"><path d="M78 30h48M78 38h48M78 46h40M78 54h48M78 62h44M78 70h48M78 78h36"/></g>
+        <g font-family="JetBrains Mono,monospace" font-size="9" fill="var(--cob)">
+          <text x="140" y="34">_0001</text><text x="140" y="52">_0002</text><text x="140" y="70">_0003</text><text x="140" y="88">…</text>
+        </g>
+      </svg>
+      <b>Nomenclador</b>
+      <span>Las fotos del día pasan a llamarse <code>Diario_AAAAMMDD_0001.jpg</code>, <code>_0002</code>… y se arma un PDF del día.</span>
+    </div>
+    <div class="arrow" aria-hidden="true"><svg viewBox="0 0 36 24"><path d="M2 12h28M22 4l9 8-9 8" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></div>
+    <div class="stop glow">
+      <svg viewBox="0 0 240 120" role="img" aria-label="Página de diario de siete columnas cubierta por tres tiras de fotos">
+        <rect x="10" y="4" width="220" height="112" fill="var(--bg)" stroke="var(--soft)"/>
+        <rect x="22" y="10" width="196" height="12" fill="var(--soft)"/>
+        <g id="col" stroke="var(--soft)" stroke-width="1.6"><path d="M0 30h24M0 36h24M0 42h20M0 48h24M0 54h24M0 60h18M0 66h24M0 72h24M0 78h22M0 84h24M0 90h24M0 96h16M0 102h24M0 108h24"/></g>
+        <use href="#col" x="20"/><use href="#col" x="48"/><use href="#col" x="76"/><use href="#col" x="104"/><use href="#col" x="132"/><use href="#col" x="160"/><use href="#col" x="188"/>
+        <g fill="none" stroke="var(--cob)" stroke-width="2" class="frame">
+          <rect x="16" y="6" width="88" height="40" stroke-dasharray="5 3"/><rect x="16" y="42" width="88" height="40" stroke-dasharray="5 3"/><rect x="16" y="78" width="88" height="36" stroke-dasharray="5 3"/>
+          <rect x="98" y="6" width="62" height="108"/><rect x="154" y="6" width="70" height="108"/>
+        </g>
+        <g font-family="Inter,sans-serif" font-size="10" font-weight="600" fill="var(--cob)" paint-order="stroke" stroke="var(--bg)" stroke-width="4">
+          <text x="50" y="66">tira 1</text><text x="112" y="66">tira 2</text><text x="172" y="66">tira 3</text>
+        </g>
+      </svg>
+      <b>Imagen a texto</b>
+      <span>La IA arma un mapa de qué fotos cubren cada columna y lee la página columna por columna, de arriba abajo.</span>
+    </div>
+    <div class="arrow" aria-hidden="true"><svg viewBox="0 0 36 24"><path d="M2 12h28M22 4l9 8-9 8" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></div>
+    <div class="stop">
+      <svg viewBox="0 0 200 120" role="img" aria-label="Documento Markdown con notas tituladas">
+        <rect x="40" y="4" width="120" height="112" rx="3" fill="var(--bg)" stroke="var(--soft)"/>
+        <g font-family="JetBrains Mono,monospace" font-size="9" fill="var(--cob)" font-weight="600"><text x="50" y="20"># Página 1</text><text x="50" y="44">### Nota 1</text><text x="50" y="82">### Nota 2</text></g>
+        <g stroke="var(--soft)" stroke-width="2"><path d="M50 54h96M50 61h92M50 68h80M50 92h96M50 99h88M50 106h60"/></g>
+      </svg>
+      <b>Texto en Markdown</b>
+      <span>Un archivo por día, con cada nota bajo su título impreso, y un consolidado del mes.</span>
+    </div>
+  </div>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Secciones de la app de escritorio">
+  <a href="#menu">El menú</a><a href="#que-hace">Qué hace</a><a href="#como-se-usa">Cómo se usa</a><a href="#resultado">El resultado</a><a href="#instalar">Instalarlo</a><a href="#clave">Clave de Gemini</a><a href="#ajustes">Configuración</a><a href="#limites">A tener en cuenta</a>
+</nav>
+
+<section class="band" id="menu">
+<div class="wrap">
+  <h2>El menú sigue el trabajo en cinco momentos</h2>
+  <p>La versión 2.0.0 agrupa todo en cinco secciones. La última conecta la app con la hemeroteca web.</p>
+  <div class="menu5">
+    <div><b>Preparar archivos</b>Ordenar y preparar las fotos y los PDF antes de transcribirlos.</div>
+    <div><b>Transcribir</b>PDF o fotos a Markdown, consolidado del mes y revisión de repeticiones.</div>
+    <div><b>Generar tablas</b>Tabla de identificación del hito y tabla de clasificación en ejes.</div>
+    <div><b>Base de conocimiento</b>Segmentar, clasificar, extraer entidades, escribir y compartir la base.</div>
+    <div class="glow"><b>Hemeroteca web</b>Ver qué días ya están digitalizados y subir lo que digitalizamos. <a href="{{ url_for('hemeroteca') }}">Cómo funciona →</a></div>
+  </div>
+</div>
+</section>
+
+<section class="band paper" id="que-hace">
+<div class="wrap">
+  <h2>Tres modos para pasar del papel al texto</h2>
+  <p>Solo los modos que usan IA necesitan la clave de Gemini.</p>
+  <div class="three">
+    <article class="mode">
+      <span class="tag">Sin IA · no necesita clave</span>
+      <h3>Nomenclador</h3>
+      <p>Ordena las fotos de un día antes de transcribirlas.</p>
+      <ul>
+        <li><b>Vista previa</b> y <b>Renombrar archivos</b> en orden natural como <code>Diario_AAAAMMDD_0001.jpg</code>.</li>
+        <li><b>Deshacer renombrado</b>: vuelve a los nombres originales usando el registro <code>log_renombrado_….csv</code> que queda en la carpeta.</li>
+        <li><b>Convertir a PDF</b>: una copia PDF de cada foto en la subcarpeta <code>versiones_pdf</code>.</li>
+        <li><b>Unificar todo en 1 PDF</b>: <code>Diario_AAAAMMDD.pdf</code> con todas las fotos en orden. Es el PDF que después se sube a la hemeroteca.</li>
+      </ul>
+    </article>
+    <article class="mode">
+      <span class="tag ia">Con IA, salvo PDF con texto</span>
+      <h3>PDF a texto</h3>
+      <p>Para material que ya está en PDF. Se elige el tipo:</p>
+      <ul>
+        <li><b>PDF escaneado (imágenes)</b>: cada página es una foto y la transcribe la IA.</li>
+        <li><b>PDF con texto</b>: el texto digital pasa directo a Markdown, sin IA y sin clave.</li>
+        <li>Con fotos por página en <b>Automático</b>, la IA detecta dónde empieza cada página y cada carátula abre un día nuevo. Conviene elegir una <b>carátula de ejemplo</b>.</li>
+      </ul>
+    </article>
+    <article class="mode">
+      <span class="tag ia">Con IA</span>
+      <h3>Imagen a texto</h3>
+      <p>El uso principal: transcribir las fotos de un mes entero.</p>
+      <ul>
+        <li>Se elige la <b>carpeta del mes</b>; cada subcarpeta con fotos es un día.</li>
+        <li>La foto terminada en <code>0001</code> es la <b>carátula</b>: se saltea y no se manda a la IA. La <code>0002</code> es la esquina superior izquierda de la página.</li>
+        <li>El día toma nombre y fecha de sus fotos: <code>elnacional_18680410</code> → 10/04/1868.</li>
+      </ul>
+    </article>
+  </div>
+</div>
+</section>
+
+<section class="band" id="como-se-usa">
+<div class="wrap split">
+  <div>
+    <h2>Un mes de diario, de las fotos al texto</h2>
+    <ol class="steps">
+      <li><h3>Ordená cada día con el Nomenclador</h3>
+        <p>Elegí la <b>carpeta del día</b> (botón “Elegir imagen” o “Carpeta”), escribí el nombre del diario (por ejemplo <code>elnacional</code>), la fecha de la edición y el número de orden inicial. Tocá <b>Vista previa</b>, revisá y después <b>Renombrar archivos</b>. Si algo salió mal, <b>Deshacer renombrado</b>.</p>
+        <p>Antes de renombrar, verificá que la carátula quede como <code>_0001</code> y que la <code>_0002</code> sea la esquina superior izquierda de la página.</p></li>
+      <li><h3>Armá la carpeta del mes</h3>
+        <p>Una subcarpeta por día dentro de la del mes, por ejemplo <code>1878-Campaña al desierto\Abril\10</code>, <code>\17</code>, <code>\20</code>…</p></li>
+      <li><h3>Transcribí con Imagen a texto</h3>
+        <p>Elegí la carpeta del mes como <b>carpeta de origen</b> y una <b>carpeta de destino</b>. Debajo del origen el programa dice cuántos días encontró. Dejá activado “Saltear carátula” y tocá <b>Agregar a la cola</b>.</p>
+        <p>El trabajo aparece en el panel <b>Trabajos</b>, a la derecha, con su avance. Mientras corre podés volver al menú y seguir con otra cosa, por ejemplo el Nomenclador. Se pueden encolar hasta tres trabajos, entre transcripciones y tablas, y se hacen de a uno.</p>
+        <p>Cada día se guarda apenas termina. Con “Saltear ediciones ya procesadas” activado, si se corta o se cancela podés volver a agregarlo a la cola y retoma donde quedó.</p></li>
+      <li><h3>Revisá el resultado</h3>
+        <p>Tocá <b>Abrir carpeta de destino</b>. Leé el Markdown de cada día contra las fotos, sobre todo los empalmes entre fotos y los finales de columna. El archivo <code>registro.log</code> guarda el mapa de tiras que armó la IA, útil para ver dónde se equivocó el recorrido.</p></li>
+    </ol>
+  </div>
+  <div>
+    <div class="callout">
+      <p><b>Cómo decide dónde empieza una nota.</b> Una nota nueva empieza solo donde hay un título impreso. Sin título, el texto sigue siendo la misma nota aunque cambie de foto o de columna. El programa lo vuelve a controlar al armar el archivo.</p>
+    </div>
+    <div class="callout">
+      <p><b>Qué es una tira.</b> Las fotos se sacan de arriba hacia abajo sobre una misma franja de la página, que abarca 2 o 3 columnas impresas. La IA lee cada columna completa a través de todas las fotos de su tira y recién después pasa a la de al lado.</p>
+    </div>
+    <div class="callout">
+      <p><b>Cancelar es seguro.</b> “Cancelar”, en la tarjeta del trabajo, termina la consulta en curso y guarda lo ya transcripto; un día interrumpido queda marcado como transcripción parcial.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="band paper" id="resultado">
+<div class="wrap split">
+  <div>
+    <h2>Qué archivos quedan en la carpeta de destino</h2>
+    <div class="scroll">
+    <table class="stack">
+      <thead><tr><th>Archivo</th><th>Qué contiene</th></tr></thead>
+      <tbody>
+        <tr><td><code>elnacional_18680410_TRANSCRIPCION.md</code></td><td>La transcripción de un día, página por página y nota por nota.</td></tr>
+        <tr><td><code>186804_elnacional_CONSOLIDADO_MES.md</code></td><td>Todos los días del mes en un solo archivo.</td></tr>
+        <tr><td><code>registro.log</code></td><td>Lo que hizo el programa, con el mapa de tiras y columnas de cada página.</td></tr>
+        <tr><td><code>…_CLASIFICACION.json</code></td><td>Solo en PDF escaneado automático: dónde detectó carátulas y páginas, para reanudar sin volver a consultar.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note">Los archivos <code>.md</code> se abren con el Bloc de notas, con VS Code o con cualquier editor de Markdown, y se pueden pegar en Word.</p>
+  </div>
+  <div class="md">
+    <div class="bar"><span>elnacional_18680410_TRANSCRIPCION.md</span><span>Ejemplo ilustrativo, texto inventado</span></div>
+<pre><span class="h"># elnacional_18680410</span>
+*Fecha según el nombre del archivo: 10/04/1868*
+
+<span class="h">## Página 1</span>
+
+<span class="h">### Encabezado</span>
+EL NACIONAL — Buenos Aires, viernes 10 de abril
+
+<span class="h">### Nota 1 — La nueva administracion</span>
+*Interior*
+El gobierno ha dispuesto que las oficinas de correos atiendan desde las ocho de la mañana…
+
+<span class="h">### Nota 2 — Movimiento del puerto</span>
+Entraron ayer al puerto tres buques procedentes de Montevideo…
+
+<span class="h">### Publicidades / otros</span>
+…</pre>
+  </div>
+</div>
+</section>
+
+<section class="band" id="instalar">
+<div class="wrap">
+  <h2>Instalarlo lleva dos minutos y no pide permisos de administrador</h2>
+  <p>Funciona en Windows 10 y 11 de 64 bits. No hace falta instalar Python ni nada más. Hay dos formas; usá una sola.</p>
+  <div class="two">
+    <div class="card pick glow">
+      <span class="badge">Recomendada</span>
+      <h3>Instalador</h3>
+      <p>Archivo <code>Digitalizador-2.0.0-instalador.exe</code>.</p>
+      <ol>
+        <li>Abrí el archivo y seguí los pasos (está en español).</li>
+        <li>Queda un acceso en el <b>escritorio</b> y en el <b>menú Inicio</b>, junto con el LEEME.</li>
+        <li>Para quitarlo: <b>Configuración de Windows → Aplicaciones → Digitalizador → Desinstalar</b>. Tu clave y tus prompts se conservan.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <span class="badge">Sin instalar</span>
+      <h3>Versión portable</h3>
+      <p>Archivo <code>Digitalizador-2.0.0-portable.zip</code>.</p>
+      <ol>
+        <li>Clic derecho sobre el .zip → <b>Extraer todo…</b> en una carpeta tuya, por ejemplo Documentos. No lo abras desde adentro del .zip: no funciona.</li>
+        <li>Entrá a la carpeta <code>Digitalizador</code> y abrí <code>Digitalizador.exe</code>.</li>
+        <li>Si querés un acceso directo: clic derecho → <b>Enviar a → Escritorio</b>.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="callout">
+    <p><b>Si Windows muestra “Windows protegió su PC”:</b> aparece porque el programa no tiene firma digital, no porque tenga un problema. Tocá <b>Más información</b> y después <b>Ejecutar de todas formas</b>.</p>
+  </div>
+</div>
+</section>
+
+<section class="band paper" id="clave">
+<div class="wrap split">
+  <div>
+    <h2>Cada persona usa su propia clave de Gemini</h2>
+    <p>“Imagen a texto” y “PDF escaneado” usan la IA de Google Gemini. El programa no trae ninguna clave: cada uno carga la suya, que es gratuita.</p>
+    <ol class="steps">
+      <li><h3>Conseguí la clave</h3><p>Entrá a <a href="https://aistudio.google.com/app/apikey">aistudio.google.com/app/apikey</a> con tu cuenta de Google y creá una API Key.</p></li>
+      <li><h3>Pegala en el programa</h3><p>Botón <b>⚙</b> (arriba a la derecha) → pestaña <b>General</b> → pegá la clave en “API Key de Gemini” → <b>Guardar</b>.</p></li>
+      <li><h3>Probá la conexión</h3><p>En la misma pestaña, <b>Probar conexión</b> confirma que la clave y el modelo funcionan.</p></li>
+    </ol>
+  </div>
+  <div>
+    <div class="callout">
+      <p><b>No compartas tu clave.</b> El uso queda a tu nombre. Se guarda solo en tu computadora, en texto plano, en <code>%APPDATA%\Digitalizador\config.json</code>.</p>
+    </div>
+    <div class="callout">
+      <p><b>Cuota gratuita.</b> Si se agota la cuota del día, el trabajo queda en pausa y aparece un aviso. Ahí podés elegir otro modelo o pegar otra API Key que todavía tenga cuota y tocar <b>Continuar</b>, o cancelar el trabajo. Si los errores son de servidor saturado, subí la “Pausa entre páginas” en ⚙ → Solicitudes o probá más tarde. Con “Saltear ediciones ya procesadas” no se pierde lo hecho.</p>
+    </div>
+    <p class="note">Para abrir la carpeta de datos, pegá <code>%APPDATA%\Digitalizador</code> en la barra del Explorador de archivos.</p>
+  </div>
+</div>
+</section>
+
+<section class="band" id="ajustes">
+<div class="wrap">
+  <h2>La configuración viene lista; estos son los ajustes que más se tocan</h2>
+  <p>Todo está en el botón ⚙. “Restaurar valores por defecto” vuelve a la configuración original.</p>
+  <div class="scroll">
+  <table class="stack">
+    <thead><tr><th>Pestaña</th><th>Ajuste</th><th>Para qué sirve</th></tr></thead>
+    <tbody>
+      <tr><td>General</td><td>Modelo</td><td>Nombre exacto del modelo de Gemini que se usa.</td></tr>
+      <tr><td>General</td><td>Tema</td><td>Apariencia del programa.</td></tr>
+      <tr><td>Imágenes</td><td>Lado máximo (px)</td><td>Achica fotos muy grandes antes de enviarlas. 0 = sin reducir.</td></tr>
+      <tr><td>Imágenes</td><td>Enderezar imágenes apaisadas</td><td>Rota 90° las fotos acostadas.</td></tr>
+      <tr><td>Imágenes</td><td>Resolución del PDF (DPI)</td><td>Detalle con que se lee un PDF escaneado: más DPI, más consumo.</td></tr>
+      <tr><td>Solicitudes</td><td>Pausa entre páginas (s)</td><td>Ayuda a no pasar el límite de la cuota gratuita.</td></tr>
+      <tr><td>Solicitudes</td><td>Reintentos máximos</td><td>Cuántas veces se reintenta una página que falló.</td></tr>
+      <tr><td>Solicitudes</td><td>Temperatura</td><td>0 a 2. Más bajo, transcripción más literal.</td></tr>
+      <tr><td>Prompts</td><td>Editar / Restaurar original</td><td>Las instrucciones que recibe la IA, una por modo. Se abren en el Bloc de notas; guardá y cerrá para aplicarlas.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+</section>
+
+<section class="band paper" id="limites">
+<div class="wrap split">
+  <div>
+    <h2>A tener en cuenta: la transcripción hay que revisarla</h2>
+    <p>La IA reconoce bien la estructura de la página, pero cuando dos fotos se superponen mucho puede saltear el empalme de una columna e inventar el cierre de una frase. Por eso cada día transcripto tiene que leerse contra las fotos antes de usarse para identificar y clasificar hechos.</p>
+    <p>Qué ayuda: fotos nítidas y derechas, una tira de 2 o 3 columnas por serie de fotos, la carátula siempre como <code>_0001</code> y la esquina superior izquierda como <code>_0002</code>.</p>
+  </div>
+  <details open>
+    <summary>Novedades de la versión 2.0.0</summary>
+    <ul>
+      <li><b>Cola de trabajos</b>: las transcripciones y las tablas de identificación y de clasificación corren en segundo plano, hasta tres en cola, y la app sigue libre para el resto de las tareas.</li>
+      <li>Aviso de <b>cuota agotada</b> con la opción de seguir con otro modelo u otra API Key.</li>
+      <li>Conexión con la <b>hemeroteca web</b> y tabla de clasificación de hechos.</li>
+    </ul>
+  </details>
+  <details>
+    <summary>Novedades de la versión 1.2.0</summary>
+    <ul>
+      <li>Nueva sección <b>Nomenclador</b>, primera del menú, con vista previa, renombrado, deshacer y armado de PDF.</li>
+      <li>Versión portable (.zip) e instalador para usar en otras computadoras sin instalar Python.</li>
+      <li>Al desinstalar se conservan la clave y los prompts.</li>
+    </ul>
+  </details>
+</div>
+</section>
+{% endblock %}

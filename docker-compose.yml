@@ -1,0 +1,7 @@
+services:
+  web:
+    build: .
+    container_name: web-proyecto-digitalizador
+    restart: unless-stopped
+    ports:
+      - "${PUERTO:-8080}:8080"

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block titulo %}{% endblock %} · Digitalizador</title>
+<meta name="description" content="Ecosistema para digitalizar la prensa argentina en papel: app Android de captura, Nube Andes, app de escritorio que transcribe y arma tablas, base de conocimiento y hemeroteca web.">
+<link rel="icon" type="image/png" href="{{ url_for('static', filename='img/icono.png') }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:wght@400;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/sitio.css') }}">
+</head>
+<body>
+
+<header class="site">
+  <b>Digitalizador</b>
+  <nav aria-label="Páginas del sitio">
+    {% for ruta, nombre in paginas %}
+    <a href="{{ url_for(ruta) }}"{% if request.endpoint == ruta %} aria-current="page"{% endif %}>{{ nombre }}</a>
+    {% endfor %}
+  </nav>
+</header>
+
+<main>
+{% block contenido %}{% endblock %}
+</main>
+
+<footer class="band">
+<div class="wrap">
+  <p>Ecosistema Digitalizador: Captura Andes, Nube Andes, Digitalizador de textos en papel, base de conocimiento y Hemeroteca web. Las instrucciones para el usuario también vienen en el archivo LEEME que acompaña al programa de escritorio.</p>
+</div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/sitio.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% block titulo %}Ecosistema Digitalizador{% endblock %}
+{% block contenido %}
+<section class="band top">
+<div class="wrap">
+  <h1>Un ecosistema para digitalizar la prensa argentina en papel</h1>
+  <p class="lede">Cinco piezas que trabajan juntas. El celular saca las fotos, la nube las ordena en carpetas apenas llegan, la app de escritorio las transcribe y las convierte en tablas, y la base de conocimiento conecta lo que dicen los textos. La hemeroteca web lleva el catálogo de todo lo que ya está digitalizado.</p>
+
+  <div class="eco" aria-label="Cómo se conectan las piezas">
+    <div class="flow">
+      <a class="st glow" href="{{ url_for('android') }}">
+        <svg viewBox="0 0 160 92" role="img" aria-label="Celular con la grilla de fotos">
+          <rect x="52" y="4" width="56" height="86" rx="8" fill="var(--bg)" stroke="var(--soft)" stroke-width="2"/>
+          <rect x="58" y="14" width="44" height="56" fill="var(--paper)" stroke="var(--soft)"/>
+          <g fill="none" stroke="var(--cob)" stroke-width="1.6"><rect x="60" y="16" width="13" height="17"/><rect x="74" y="16" width="13" height="17"/><rect x="88" y="16" width="12" height="17"/><rect x="60" y="34" width="13" height="17"/><rect x="74" y="34" width="13" height="17" stroke-width="3"/><rect x="88" y="34" width="12" height="17"/><rect x="60" y="52" width="13" height="16"/><rect x="74" y="52" width="13" height="16"/><rect x="88" y="52" width="12" height="16"/></g>
+          <circle cx="94" cy="80" r="6" fill="var(--cob)"/>
+        </svg>
+        <span class="tag test">En pruebas · v1</span>
+        <b>Captura Andes</b>
+        <span>App Android. Fotografía cada página en grilla, se aprueba o descarta cada foto y le pone su nombre final.</span>
+        <span class="lk">Ver la guía de la app →</span>
+      </a>
+      <div class="arrow" aria-hidden="true"><svg viewBox="0 0 36 24"><path d="M2 12h28M22 4l9 8-9 8" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></div>
+      <div class="st">
+        <svg viewBox="0 0 160 92" role="img" aria-label="Nube con carpetas por fecha">
+          <path d="M40 72h82a20 20 0 0 0 0-40 28 28 0 0 0-52-8 22 22 0 0 0-30 24A12 12 0 0 0 40 72z" fill="var(--bg)" stroke="var(--soft)" stroke-width="2"/>
+          <g fill="var(--cobbg)" stroke="var(--cob)" stroke-width="1.5"><path d="M56 46h12l3 4h14v16H56z"/><path d="M90 46h12l3 4h14v16H90z"/></g>
+          <g font-family="JetBrains Mono,monospace" font-size="8" fill="var(--cob)"><text x="60" y="62">05</text><text x="94" y="62">14</text></g>
+        </svg>
+        <span class="tag ok">En servicio</span>
+        <b>Nube Andes</b>
+        <span>Nextcloud propio. Guarda los archivos y los ordena en carpetas por diario y fecha. Es la fuente de verdad.</span>
+      </div>
+      <div class="arrow" aria-hidden="true"><svg viewBox="0 0 36 24"><path d="M2 12h28M22 4l9 8-9 8" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></div>
+      <a class="st glow" href="{{ url_for('escritorio') }}">
+        <svg viewBox="0 0 160 92" role="img" aria-label="Computadora con texto transcripto">
+          <rect x="30" y="6" width="100" height="64" rx="4" fill="var(--bg)" stroke="var(--soft)" stroke-width="2"/>
+          <g font-family="JetBrains Mono,monospace" font-size="8" fill="var(--cob)" font-weight="600"><text x="38" y="20"># Página 1</text><text x="38" y="44">### Nota 2</text></g>
+          <g stroke="var(--soft)" stroke-width="2"><path d="M38 27h84M38 33h70M38 51h84M38 57h60"/></g>
+          <path d="M18 76h124l-8 10H26z" fill="var(--paper)" stroke="var(--soft)" stroke-width="2"/>
+        </svg>
+        <span class="tag ok">En uso · v2.0.0</span>
+        <b>App de escritorio</b>
+        <span>Digitalizador para Windows. Transcribe las fotos con IA, arma las tablas del hito y la base de conocimiento.</span>
+        <span class="lk">Ver la app de escritorio →</span>
+      </a>
+      <div class="arrow" aria-hidden="true"><svg viewBox="0 0 36 24"><path d="M2 12h28M22 4l9 8-9 8" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></div>
+      <div class="st">
+        <svg viewBox="0 0 160 92" role="img" aria-label="Red de notas enlazadas">
+          <g stroke="var(--soft)" stroke-width="1.6"><path d="M80 46L40 22M80 46l44-22M80 46L46 76M80 46l38 30M40 22l84 2M46 76l72 0"/></g>
+          <g fill="var(--bg)" stroke="var(--cob)" stroke-width="2"><circle cx="40" cy="22" r="8"/><circle cx="124" cy="24" r="8"/><circle cx="46" cy="76" r="8"/><circle cx="118" cy="76" r="8"/></g>
+          <circle cx="80" cy="46" r="13" fill="var(--cob)"/>
+        </svg>
+        <span class="tag ok">En uso</span>
+        <b>Base de conocimiento</b>
+        <span>Una nota .md por cada nota del diario, clasificada y enlazada por personas, lugares y organizaciones.</span>
+      </div>
+    </div>
+
+    <div class="ups" aria-hidden="true">
+      <div></div><div></div>
+      <div><svg viewBox="0 0 16 22"><path d="M8 21V3M2 9l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>la hemeroteca lee la nube</div><div></div>
+      <div><svg viewBox="0 0 16 22"><path d="M8 1v18M2 13l6 6 6-6M8 21" fill="none" stroke="currentColor" stroke-width="2"/></svg>cobertura y subida de PDF</div><div></div>
+      <div><svg viewBox="0 0 16 22"><path d="M8 21V3M2 9l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>alojada en el servidor, respaldo en GitHub</div>
+    </div>
+
+    <div class="under">
+      <div class="lane">
+        <svg viewBox="0 0 54 54" aria-hidden="true"><g fill="var(--paper)" stroke="var(--soft)" stroke-width="1.5"><path d="M6 46V20l21-12 21 12v26z"/></g><g stroke="var(--cob)" stroke-width="2"><path d="M14 24v18M22 24v18M32 24v18M40 24v18M8 46h38"/></g></svg>
+        <div><b>Fuentes externas</b><span>Hemeroteca Digital de la Biblioteca Nacional. Biblioteca del Congreso, planificada.</span></div>
+      </div>
+      <a class="lane main glow" href="{{ url_for('hemeroteca') }}">
+        <svg viewBox="0 0 54 54" aria-hidden="true"><rect x="6" y="8" width="42" height="38" rx="3" fill="var(--bg)" stroke="var(--soft)" stroke-width="1.5"/><g fill="var(--cob)"><rect x="11" y="16" width="7" height="6"/><rect x="20" y="16" width="7" height="6"/><rect x="29" y="16" width="7" height="6" opacity=".35"/><rect x="38" y="16" width="6" height="6"/><rect x="11" y="25" width="7" height="6" opacity=".35"/><rect x="20" y="25" width="7" height="6"/><rect x="29" y="25" width="7" height="6"/><rect x="38" y="25" width="6" height="6"/><rect x="11" y="34" width="7" height="6"/><rect x="20" y="34" width="7" height="6" opacity=".35"/></g></svg>
+        <div><span class="tag ok">En uso</span><b>Hemeroteca web</b><span>El catálogo de la prensa argentina que ya tenemos digitalizada, día por día, con lo que falta. <span class="lk">Ver la hemeroteca →</span></span></div>
+      </a>
+      <div class="lane">
+        <svg viewBox="0 0 54 54" aria-hidden="true"><g fill="var(--paper)" stroke="var(--soft)" stroke-width="1.5"><rect x="12" y="4" width="30" height="46" rx="3"/></g><g stroke="var(--cob)" stroke-width="2"><path d="M17 14h20M17 22h20M17 30h20"/></g><circle cx="35" cy="42" r="2.5" fill="var(--cob)"/></svg>
+        <div><b>Servidor propio</b><span>Aloja la nube, la hemeroteca y la base. A futuro, un modelo de IA que consulte la base (RAG).</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="meta">Las piezas marcadas “en pruebas” o “planificada” todavía no están en el trabajo diario. El detalle está más abajo.</p>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap split">
+  <div>
+    <h2>Un día de diario, de la hoja a la base</h2>
+    <p>El ejemplo sigue a <i>El Nacional</i> del 14 de mayo de 1853, en microfilm.</p>
+    <ol class="steps">
+      <li><h3>Se fotografía con el celular</h3>
+        <p>En Captura Andes se elige el diario del catálogo de la hemeroteca y la fecha. Primero va la carátula y después cada página en una grilla de 3 × 3 tiras y fotos (2 × 3 en papel). Cada foto se aprueba o se descarta en el momento, así la calidad se controla en la mesa y no días después.</p>
+        <p>La foto queda con su nombre final: <code>ElNacional_18530514_M_p01_1-1_0102.jpg</code>.</p></li>
+      <li><h3>La nube la ordena en su carpeta</h3>
+        <p>Las fotos llegan a Nube Andes en <code>Capturas/ElNacional/1853/05/14/</code>, sin zips por mensajería ni renombrados a mano. La subida directa desde el celular es la próxima versión de la app.</p></li>
+      <li><h3>La app de escritorio la transcribe y arma las tablas</h3>
+        <p>El Digitalizador lee la página tira por tira y deja un Markdown por día con cada nota bajo su título. Después arma la tabla de identificación del hito y la de clasificación.</p></li>
+      <li><h3>La base de conocimiento conecta los textos</h3>
+        <p>Cada nota se clasifica con la taxonomía común y se enlaza con las personas, organizaciones y lugares que nombra. Lo planificado es que la base viva en la nube, con respaldo versionado en GitHub.</p></li>
+      <li><h3>La hemeroteca registra que ese día ya está</h3>
+        <p>El PDF del día sube a la hemeroteca web como digitalización propia y el 14/05/1853 pasa a figurar como cubierto en el catálogo.</p></li>
+    </ol>
+  </div>
+  <div>
+    <div class="callout glow">
+      <p><b>Un mismo código en todas las apps.</b> Cada diario tiene un código único que define la hemeroteca web, como <code>ElNacional</code>, <code>LaNacion</code> o <code>LaNacionArgentina</code>. El celular lo usa en los nombres de las fotos y la nube en las carpetas. Nadie lo escribe a mano, así no aparecen <code>elnacional</code> y <code>El_Nacional</code> como si fueran dos diarios.</p>
+    </div>
+    <div class="callout">
+      <p><b>La nube es la fuente de verdad de los archivos.</b> El celular sube directo a la nube y avisa a la hemeroteca, en lugar de mandar las fotos a la web para que la web las reenvíe. Es un paso menos y una sola copia.</p>
+    </div>
+    <div class="callout">
+      <p><b>La IA, donde aporta.</b> Gemini con cuota gratuita transcribe. DeepSeek, un modelo pago y barato que comparte el equipo, arma las tablas. La app muestra el costo de cada tabla.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="band paper">
+<div class="wrap">
+  <h2>Qué funciona hoy y qué falta en cada pieza</h2>
+  <div class="scroll">
+  <table class="stack">
+    <thead><tr><th>Pieza</th><th>Funciona hoy</th><th>Lo que viene</th></tr></thead>
+    <tbody>
+      <tr><td>Captura Andes (Android)</td><td>Sesión, edición del día, carátula, grilla configurable por material, aprobar o descartar con las teclas de volumen, nombres finales.</td><td>Subida a la nube con manifiesto, estadísticas de la jornada y pausas, controles de calidad, panel en vivo.</td></tr>
+      <tr><td>Nube Andes</td><td>Nextcloud propio en el servidor.</td><td>Recibir las capturas del celular. La hemeroteca la revisa cada cierto tiempo para actualizar su catálogo.</td></tr>
+      <tr><td>App de escritorio</td><td>Preparar archivos, transcribir, tablas de identificación y clasificación, base de conocimiento, conexión con la hemeroteca.</td><td>Leer las fotos directo de la nube, una distribución sin avisos de seguridad de Windows.</td></tr>
+      <tr><td>Base de conocimiento</td><td>Carpeta de notas .md; se comparte con un .zip que ARCHIVO importa sin duplicar.</td><td>Vault alojado en la nube con respaldo versionado en GitHub; consulta con un modelo de IA propio (RAG).</td></tr>
+      <tr><td>Hemeroteca web</td><td>Catálogo, existencias, comparación con la Biblioteca Nacional, cobertura por fecha, descarga de faltantes, recepción de PDF propios, código de cada diario.</td><td>Archivos alojados en la nube, Biblioteca del Congreso como fuente, ingreso con usuario (Keycloak).</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="mt"><a class="btn" href="{{ url_for('fundamentos') }}">Leer la fundamentación del proyecto</a></p>
+</div>
+</section>
+{% endblock %}

@@ -1,0 +1,215 @@
+{% extends "base.html" %}
+{% block titulo %}App Android{% endblock %}
+{% block contenido %}
+<section class="band top">
+<div class="wrap">
+  <p class="crumb"><a href="{{ url_for('ecosistema') }}">Ecosistema</a> › App Android</p>
+  <h1>Captura Andes: fotografiar un diario página por página</h1>
+  <p class="lede">La app de Android con la que se fotografía cada edición en la biblioteca. Primero la carátula, después cada página en una grilla, y cada foto se aprueba o se descarta en el momento. Las fotos quedan con su nombre final y ordenadas en carpetas por diario y fecha, sin renombrar nada a mano.</p>
+  <p class="meta">Versión 1, en pruebas · Android 8 o más nuevo · capturas tomadas en un OPPO A40 con datos de ejemplo</p>
+  <div class="trio">
+    <figure class="telf"><div class="tel glow"><img src="{{ url_for('static', filename='img/android/07_caratula_referencia.webp') }}" width="540" height="1083" alt="Pantalla de la carátula: guía de encuadre sobre la cámara y una foto de ejemplo con la fecha en el centro"></div><figcaption>1. La carátula, con la fecha en el centro</figcaption></figure>
+    <figure class="telf"><div class="tel glow"><img src="{{ url_for('static', filename='img/android/14_avance.webp') }}" width="540" height="1083" alt="Grilla de 3 por 3 sobre una página de diario de ejemplo, con la celda 1-1 aprobada y la 1-2 marcada"></div><figcaption>2. La página, foto por foto en su grilla</figcaption></figure>
+    <figure class="telf"><div class="tel glow"><img src="{{ url_for('static', filename='img/android/13_revision_celda.webp') }}" width="540" height="1083" alt="Revisión de la foto recién sacada con los botones descartar y aprobar"></div><figcaption>3. Cada foto se aprueba o se descarta</figcaption></figure>
+  </div>
+</div>
+</section>
+
+<nav class="scroll" aria-label="Secciones de la guía">
+  <a href="#antes">Antes de empezar</a><a href="#sesion">La sesión</a><a href="#edicion">La edición del día</a><a href="#caratula">La carátula</a><a href="#revisar">Revisar cada foto</a><a href="#grilla">La grilla</a><a href="#cerrar">Cerrar la edición</a><a href="#carpetas">Carpetas y nombres</a><a href="#nube">Nube Andes</a>
+</nav>
+
+<section class="band" id="antes">
+<div class="wrap paso">
+  <div>
+    <h2>Antes de empezar: tu nombre y la hemeroteca</h2>
+    <p>La app toma de la Hemeroteca web la lista de diarios y el <b>código</b> de cada uno, como <code>ElNacional</code>, que usa para nombrar las fotos. Por eso se configura una sola vez, al instalarla.</p>
+    <ol class="steps">
+      <li><h3>Abrí ⚙ Configuración</h3><p>Desde la pantalla de inicio.</p></li>
+      <li><h3>Escribí tu nombre y la dirección de la hemeroteca</h3><p>Tu nombre queda registrado en cada sesión. La dirección es la de la Web Hemeroteca, por ejemplo <code>http://192.168.1.36:8000</code> en la red de la biblioteca.</p></li>
+      <li><h3>Tocá Probar conexión y después Guardar</h3><p>Si conecta, dice cuántos diarios trae el catálogo: <i>✓ Conectado: 16 diarios</i>. Sin conexión, la app sigue funcionando con el último catálogo que bajó.</p></li>
+    </ol>
+    <div class="callout"><p><b>Instalación.</b> Mientras la app está en pruebas se instala desde la computadora del equipo con el celular conectado por cable. Hace falta Android 8 o más nuevo.</p></div>
+  </div>
+  <figure class="telf"><div class="tel"><img src="{{ url_for('static', filename='img/android/02_configuracion.webp') }}" width="540" height="1083" loading="lazy" alt="Configuración con nombre, dirección de la hemeroteca y el mensaje Conectado: 16 diarios"></div><figcaption>Configuración conectada a la hemeroteca</figcaption></figure>
+</div>
+</section>
+
+<section class="band paper" id="sesion">
+<div class="wrap paso dos">
+  <div>
+    <h2>La sesión: qué diario y qué material vas a fotografiar</h2>
+    <p>Una sesión es un rollo o un tomo de un diario. Se arma una vez y sirve para todas las ediciones que fotografíes de ese material.</p>
+    <ol class="steps">
+      <li><h3>Tocá Iniciar sesión de fotos</h3><p>La jornada de trabajo se abre sola con la primera sesión del día y se ve en el inicio.</p></li>
+      <li><h3>Elegí el diario de la lista</h3><p>La lista viene de la hemeroteca y muestra el código de cada diario debajo del nombre. Nunca se escribe a mano, así todas las fotos de un diario llevan el mismo código. Si falta un diario, tocá <b>↻ Actualizar</b>.</p></li>
+      <li><h3>Año y mes en que empieza el material</h3><p>Sirven para proponer la primera fecha. Un rollo puede abarcar más de un mes: las fechas siguientes se ajustan en cada edición.</p></li>
+      <li><h3>Material, estado y perfil de captura</h3><p>El perfil define la grilla de cada página: <b>microfilm 3 × 3</b> (3 tiras de 3 fotos) y <b>papel 2 × 3</b>. Si el material está dañado, elegí el perfil de dañado.</p></li>
+      <li><h3>Rollo o tomo, fuente, y Comenzar</h3><p>El rollo es opcional; la fuente viene puesta como Biblioteca Nacional.</p></li>
+    </ol>
+  </div>
+  <div class="fotos">
+    <figure class="telf"><div class="tel"><img src="{{ url_for('static', filename='img/android/03_sesion.webp') }}" width="540" height="1083" loading="lazy" alt="Nueva sesión: lista de diarios con El Nacional elegido, año 1853 y mes mayo"></div><figcaption>El diario, el año y el mes</figcaption></figure>
+    <figure class="telf"><div class="tel"><img src="{{ url_for('static', filename='img/android/04_sesion_perfil.webp') }}" width="540" height="1083" loading="lazy" alt="Nueva sesión: material, estado, perfil de captura con su grilla, rollo y fuente"></div><figcaption>Material y perfil de la grilla</figcaption></figure>
+  </div>
+</div>
+</section>
+
+<section class="band" id="edicion">
+<div class="wrap paso dos">
+  <div>
+    <h2>La edición del día: la fecha la pone siempre quien fotografía</h2>
+    <p>En el microfilm la fecha no siempre se lee bien, así que la app propone una y vos la confirmás con lo que dice la carátula.</p>
+    <ol class="steps">
+      <li><h3>Revisá la fecha propuesta</h3><p>Es el día siguiente a la última edición de la sesión. Se corrige con <b>−</b> y <b>+</b> por día, mes y año, y debajo aparece el día de la semana para comparar con la carátula.</p></li>
+      <li><h3>Mirá la carpeta</h3><p>Debajo de la fecha la app muestra dónde se van a guardar las fotos, por ejemplo <code>Capturas/ElNacional/1853/05/14/</code>. Se arma sola con el código del diario y la fecha.</p></li>
+      <li><h3>Leé los avisos</h3><p>Si esa fecha ya tiene fotos en el celular, la app retoma la misma edición en lugar de empezar otra. Si ya está digitalizada en la hemeroteca, avisa para no repetir trabajo.</p></li>
+      <li><h3>Tocá Fotografiar carátula</h3><p>O <b>Continuar edición</b>, si ya había fotos. <b>Terminar sesión</b> cierra la sesión cuando se acaba el rollo.</p></li>
+    </ol>
+  </div>
+  <div class="fotos">
+    <figure class="telf"><div class="tel"><img src="{{ url_for('static', filename='img/android/05_edicion.webp') }}" width="540" height="1083" loading="lazy" alt="Edición: fecha 14/05/1853, sábado, carpeta Capturas/ElNacional/1853/05/14 y aviso de que ya está en la hemeroteca"></div><figcaption>La fecha, la carpeta y el aviso de la hemeroteca</figcaption></figure>
+    <figure class="telf"><div class="tel"><img src="{{ url_for('static', filename='img/android/12_edicion_continuar.webp') }}" width="540" height="1083" loading="lazy" alt="Edición con el aviso de que la fecha ya tiene una foto en el celular y el botón Continuar edición"></div><figcaption>Una edición empezada se continúa</figcaption></figure>
+  </div>
+</div>
+</section>
+
+<section class="band paper" id="caratula">
+<div class="wrap paso">
+  <div>
+    <h2>La carátula: la fecha en el centro de la foto</h2>
+    <p>La carátula es la primera foto de cada edición y sirve para comprobar de qué día es. Lo que importa es que la fecha se lea bien.</p>
+    <ol class="steps">
+      <li><h3>Encuadrá la fecha en el recuadro</h3><p>Sobre la cámara aparece un recuadro con la leyenda <i>La FECHA en el centro</i>. Es solo una ayuda en pantalla: no sale en la foto.</p></li>
+      <li><h3>Compará con el ejemplo</h3><p>Abajo, durante unos segundos, se ve cómo tiene que quedar la foto, con la fecha de la edición escrita como en los diarios de la época: <i>Sábado 14 de Mayo de 1853</i>. El título del diario puede quedar cortado. Para volver a verlo, tocá <b>▲ CARÁTULA</b>.</p></li>
+      <li><h3>Tocá el disparador</h3><p>El botón redondo de abajo a la derecha.</p></li>
+    </ol>
+  </div>
+  <figure class="telf"><div class="tel"><img src="{{ url_for('static', filename='img/android/07_caratula_referencia.webp') }}" width="540" height="1083" loading="lazy" alt="Cámara con el recuadro de la fecha y, abajo, una carátula de ejemplo con la fecha enmarcada"></div><figcaption>Recuadro sobre la cámara y foto de ejemplo</figcaption></figure>
+</div>
+</section>
+
+<section class="band" id="revisar">
+<div class="wrap paso">
+  <div>
+    <h2>Revisar cada foto: aprobar o descartar antes de seguir</h2>
+    <p>Después de cada disparo la foto se ve grande. Así una foto movida o cortada se repite en el momento, con el diario todavía en la mesa.</p>
+    <div class="scroll">
+    <table class="stack">
+      <thead><tr><th>Para</th><th>En pantalla</th><th>Sin mirar</th></tr></thead>
+      <tbody>
+        <tr><td>Aprobar</td><td><b>✓ APROBAR</b></td><td>Volumen +</td></tr>
+        <tr><td>Descartar</td><td><b>✗ DESCARTAR</b></td><td>Volumen − o el botón Atrás</td></tr>
+        <tr><td>Ver de cerca</td><td>Doble toque o pellizcar</td><td></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="mt">Al aprobar, la foto recibe su número y su nombre final y la app pasa sola a la celda siguiente. Al descartar, se borra y la cámara vuelve a la misma celda. Una foto aprobada nunca se pierde.</p>
+  </div>
+  <figure class="telf"><div class="tel"><img src="{{ url_for('static', filename='img/android/13_revision_celda.webp') }}" width="540" height="1083" loading="lazy" alt="Revisión de una foto con las indicaciones de zoom y teclas de volumen, y los botones descartar y aprobar"></div><figcaption>La foto recién sacada, para revisar</figcaption></figure>
+</div>
+</section>
+
+<section class="band paper" id="grilla">
+<div class="wrap paso dos">
+  <div>
+    <h2>La grilla: cada celda es un pedazo de la página</h2>
+    <p>Detrás de la grilla hay una página de diario de ejemplo, con su título, columnas, un grabado y un aviso, para que se vea qué parte de la hoja cubre cada foto.</p>
+    <ol class="steps">
+      <li><h3>Tiras y fotos</h3><p>Cada columna de la grilla es una <b>tira</b>: una franja vertical que abarca 2 columnas impresas y se fotografía de arriba hacia abajo. La celda <b>1-1</b> es la esquina superior izquierda; <b>1-2</b> es la foto de abajo en la misma tira; <b>2-1</b> empieza la tira siguiente.</p></li>
+      <li><h3>La app avanza sola</h3><p>La celda marcada en azul oscuro es la que toca fotografiar. Al aprobar, se pone verde con ✓ y se marca la siguiente. Para fotografiar otra, tocala.</p></li>
+      <li><h3>La grilla se baja para dejar ver la cámara</h3><p>A los 1,5 segundos se esconde y queda una barra con la celda actual y el avance, como <b>▲ 1-2 · 1/9</b>. Tocá la barra para volver a verla.</p></li>
+      <li><h3>Material dañado</h3><p>Mientras la página no tiene fotos, tocá el perfil debajo del título (tiene <b>▾</b>) para cambiar la grilla solo de esa página.</p></li>
+    </ol>
+  </div>
+  <div class="fotos">
+    <figure class="telf"><div class="tel"><img src="{{ url_for('static', filename='img/android/09_grilla.webp') }}" width="540" height="1083" loading="lazy" alt="Grilla de 3 por 3 sobre la página de ejemplo, con la celda 1-1 marcada"></div><figcaption>Página nueva: empieza por 1-1</figcaption></figure>
+    <figure class="telf"><div class="tel"><img src="{{ url_for('static', filename='img/android/10_camara_grilla_bajada.webp') }}" width="540" height="1083" loading="lazy" alt="Cámara a pantalla completa con la barra de abajo que muestra la celda 1-1 y 0 de 9"></div><figcaption>Grilla bajada: más lugar para encuadrar</figcaption></figure>
+  </div>
+</div>
+</section>
+
+<section class="band" id="cerrar">
+<div class="wrap paso dos">
+  <div>
+    <h2>Cerrar la página y la edición</h2>
+    <ol class="steps">
+      <li><h3>Página completa</h3><p>Con la última celda aprobada, la app pregunta si sigue otra página o terminó la edición del día. Hay que elegir una de las dos: el aviso no se cierra tocando afuera.</p></li>
+      <li><h3>Siguiente página</h3><p>Grilla nueva y vacía, con el mismo perfil y el número de página siguiente.</p></li>
+      <li><h3>Finalizar edición</h3><p>Valorá la <b>calidad del material</b> de 1 a 5 estrellas y, si hace falta, dejá un comentario, como <i>manchas de humedad en pág. 2</i>. Después se vuelve a la fecha, con la siguiente propuesta.</p></li>
+      <li><h3>La ✕ de arriba a la derecha</h3><p>Aparece cuando hay al menos una página completa y sirve para terminar la edición aunque la última página haya quedado a medias. En ese caso la app avisa que la edición queda incompleta.</p></li>
+      <li><h3>Repetir una foto ya aprobada</h3><p>Tocá su celda en la grilla y confirmá. La foto anterior no se borra: se guarda en <code>descartadas/</code>. Para la carátula, <b>↻ Repetir la carátula</b>.</p></li>
+    </ol>
+  </div>
+  <div class="fotos">
+    <figure class="telf"><div class="tel"><img src="{{ url_for('static', filename='img/android/15_fin_pagina.webp') }}" width="540" height="1083" loading="lazy" alt="Aviso Página 1 completa con los botones Siguiente página y Finalizar edición"></div><figcaption>Página completa</figcaption></figure>
+    <figure class="telf"><div class="tel"><img src="{{ url_for('static', filename='img/android/16_fin_edicion.webp') }}" width="540" height="1083" loading="lazy" alt="Fin de la edición con cuatro estrellas de calidad y un comentario opcional"></div><figcaption>Calidad del material</figcaption></figure>
+  </div>
+</div>
+</section>
+
+<section class="band paper" id="carpetas">
+<div class="wrap split">
+  <div>
+    <h2>Las carpetas y los nombres se arman solos</h2>
+    <p>Al configurar la sesión y la fecha, la app ya sabe dónde va cada foto. Cada edición tiene su carpeta, <code>Capturas/código del diario/año/mes/día/</code>, y cada foto su nombre final desde que se aprueba. Nadie renombra ni mueve archivos.</p>
+    <div class="scroll">
+    <table class="stack">
+      <thead><tr><th>Parte del nombre</th><th>Ejemplo</th><th>Qué es</th></tr></thead>
+      <tbody>
+        <tr><td>Código del diario</td><td><code>ElNacional</code></td><td>El de la hemeroteca.</td></tr>
+        <tr><td>Fecha</td><td><code>18530514</code></td><td>Año, mes y día de la edición.</td></tr>
+        <tr><td>Material</td><td><code>M</code></td><td>M es microfilm, P es papel.</td></tr>
+        <tr><td>Página</td><td><code>p01</code></td><td>La carátula lleva <code>CARA</code> en lugar de página y celda.</td></tr>
+        <tr><td>Celda</td><td><code>1-1</code></td><td>Tira y foto dentro de la tira.</td></tr>
+        <tr><td>Orden</td><td><code>0002</code></td><td>Número de la foto en la jornada, en el orden en que se aprobó.</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+  <div class="md">
+    <div class="bar"><span>Carpeta de una edición en el celular</span><span>Captura real de la prueba</span></div>
+<pre><span class="h">Capturas/ElNacional/1853/05/14/</span>
+ElNacional_18530514_M_CARA_0001.jpg
+ElNacional_18530514_M_p01_1-1_0002.jpg
+ElNacional_18530514_M_p01_1-2_0003.jpg
+ElNacional_18530514_M_p01_1-3_0004.jpg
+ElNacional_18530514_M_p01_2-1_0005.jpg
+ElNacional_18530514_M_p01_2-2_0006.jpg
+ElNacional_18530514_M_p01_2-3_0007.jpg
+ElNacional_18530514_M_p01_3-1_0008.jpg
+ElNacional_18530514_M_p01_3-2_0009.jpg
+ElNacional_18530514_M_p01_3-3_0010.jpg</pre>
+  </div>
+</div>
+</section>
+
+<section class="band" id="nube">
+<div class="wrap">
+  <h2>Sincronización con Nube Andes</h2>
+  <p>La misma estructura de carpetas es la que va a tener la nube: <code>Nube Andes/Capturas/ElNacional/1853/05/14/</code>. Así, quien procesa encuentra cada edición en su lugar apenas se fotografía, sin zips por mensajería.</p>
+  <div class="two">
+    <div class="card">
+      <span class="tag ok">Hoy, en la versión 1</span>
+      <h3>Las fotos quedan en el celular</h3>
+      <ul>
+        <li>Ordenadas en <code>Android/data/com.andes.captura/files/Capturas/</code>, con la misma estructura de carpetas.</li>
+        <li>Se copian a la computadora conectando el celular por cable.</li>
+        <li>Las descartadas en la revisión se borran; las reemplazadas al repetir quedan en <code>descartadas/</code>.</li>
+      </ul>
+    </div>
+    <div class="card glow">
+      <span class="tag plan">Próxima versión</span>
+      <h3>Subida automática a la nube</h3>
+      <ul>
+        <li>Cada foto aprobada se sube sola a Nube Andes, a su carpeta, mientras se sigue fotografiando.</li>
+        <li>Por defecto usa el Wi-Fi de la biblioteca, con la opción de usar datos móviles.</li>
+        <li>Si se corta la conexión reintenta; como mucho se pierde la foto que estaba subiendo, y la copia del celular se borra solo cuando la nube confirma que la recibió completa.</li>
+        <li>Al cerrar la edición se sube un <code>manifiesto.json</code> con la sesión, la grilla de cada página y la calidad, y la hemeroteca recibe el aviso de que esa fecha ya está fotografiada.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="mt"><a class="btn" href="{{ url_for('escritorio') }}">Seguir con la app de escritorio</a></p>
+</div>
+</section>
+{% endblock %}

@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+{% block titulo %}Hemeroteca web{% endblock %}
+{% block contenido %}
+<section class="band top">
+<div class="wrap">
+  <p class="crumb"><a href="{{ url_for('ecosistema') }}">Ecosistema</a> › <a href="{{ url_for('escritorio') }}">App de escritorio</a> › Hemeroteca web</p>
+  <h1>Hemeroteca web: el catálogo de lo que ya está digitalizado</h1>
+  <p class="lede">Una web que dice, día por día, qué diarios de la prensa argentina tenemos digitalizados, de qué fuente vino cada uno y qué falta. Lo que falta y existe en la Biblioteca Nacional se descarga desde la misma página, y lo que digitalizamos nosotros llega desde la app de escritorio.</p>
+  <div class="figs">
+    <div class="fig glow"><b>1.424</b><span>ediciones en el catálogo, más 10 suplementos</span></div>
+    <div class="fig"><b>1852–1872</b><span>años con ejemplares</span></div>
+    <div class="fig"><b>3</b><span>diarios con ejemplares, de 16 en el catálogo</span></div>
+    <div class="fig"><b>18,5 %</b><span>de los días de esos 21 años cubiertos por algún diario</span></div>
+  </div>
+  <p class="meta">Cifras del catálogo del servidor al 10 de diciembre de 2026: <i>El Nacional</i>, <i>La Nación Argentina</i> y <i>La Nación</i>.</p>
+  <figure class="shot mt">
+    <div class="bar"><i></i><i></i><i></i><span>Hemeroteca · Cobertura por fecha</span></div>
+    <img src="{{ url_for('static', filename='img/capturas/cobertura.webp') }}" width="920" height="1125" alt="Tabla de cobertura por fecha: años de 1852 a 1872 por meses, cada celda con días cubiertos sobre días del mes, coloreada de rojo a verde">
+    <figcaption>Cobertura por fecha: cada celda es días con alguna edición / días del mes. Rojo es nada, verde es el mes completo. Los años en rojo no tienen ninguna edición de ningún diario.</figcaption>
+  </figure>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+  <h2>Cuatro vistas para encontrar los huecos</h2>
+  <div class="split mt">
+    <figure class="shot">
+      <div class="bar"><i></i><i></i><i></i><span>Catálogo</span></div>
+      <img src="{{ url_for('static', filename='img/capturas/catalogo.webp') }}" width="920" height="400" loading="lazy" alt="Formulario de búsqueda del catálogo con publicación, año y mes">
+      <figcaption>La búsqueda del catálogo, con año y mes opcionales.</figcaption>
+    </figure>
+    <div>
+      <h3>1. Buscar en el catálogo</h3>
+      <p>Se busca una publicación por nombre, con año y mes si se quiere. La búsqueda es sobre el catálogo propio. Si el diario no está, o no tiene ejemplares de ese año o mes, la web propone buscarlo en la Hemeroteca Digital de la Biblioteca Nacional, y si ya está vinculado va directo a su ficha allá.</p>
+      <p>Las pestañas de arriba llevan al <b>Catálogo</b> y a la <b>Cobertura por fecha</b>. Abajo de todo, el panel de <b>Descargas</b> muestra la cola de trabajos.</p>
+    </div>
+  </div>
+  <div class="split mt-l">
+    <div>
+      <h3>2. Existencias consolidadas</h3>
+      <p>La ficha de un diario junta todo lo que hay, venga de la fuente que venga, en una tabla de años por meses. Cada celda dice días con existencia sobre días del mes, y arriba van los totales: días con y sin existencia, porcentaje cubierto y ediciones.</p>
+      <p>En <i>La Nación</i>, 849 de 1.096 días de 1870 a 1872: el 77,5 %. Un clic en un mes abre el calendario con la fuente de cada día.</p>
+    </div>
+    <figure class="shot">
+      <div class="bar"><i></i><i></i><i></i><span>La Nación · Existencias consolidadas</span></div>
+      <img src="{{ url_for('static', filename='img/capturas/existencias.webp') }}" width="920" height="485" loading="lazy" alt="Ficha de La Nación con totales y tabla de 1870 a 1872 por meses">
+      <figcaption>Totales arriba; cada fila, un año.</figcaption>
+    </figure>
+  </div>
+  <div class="split mt-l">
+    <figure class="shot tall">
+      <div class="bar"><i></i><i></i><i></i><span>La Nación · Comparar con la fuente</span></div>
+      <img src="{{ url_for('static', filename='img/capturas/comparar.webp') }}" width="920" height="935" loading="lazy" alt="Comparación con la fuente: años, meses de 1870 y calendario de enero con días en biblioteca">
+      <figcaption>Enero de 1870: la colección empieza el 16; desde ahí, todos los días salvo los lunes.</figcaption>
+    </figure>
+    <div>
+      <h3>3. Comparar con la fuente</h3>
+      <p>La segunda pestaña de la ficha enfrenta lo nuestro con lo que tiene la Biblioteca Nacional: años, meses y un calendario por día.</p>
+      <div class="scroll">
+      <table>
+        <thead><tr><th>Marca</th><th>Qué significa</th></tr></thead>
+        <tbody>
+          <tr><td class="nw">✓</td><td>Está en la biblioteca.</td></tr>
+          <tr><td class="nw">⬇</td><td>Está en la fuente y se puede descargar.</td></tr>
+          <tr><td class="nw">⚠</td><td>Solo está en la biblioteca: la fuente no lo tiene.</td></tr>
+          <tr><td class="nw">SUP</td><td>Suplemento de ese día.</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <h3 class="mt">4. Descargar lo que falta</h3>
+      <p><b>Descargar faltantes</b>, del año, del mes o de los días elegidos, crea un trabajo en la cola. El servidor baja solo lo que falta, con una pausa entre descargas, y actualiza el catálogo. Los trabajos se guardan en la base y se retoman si el servidor se reinicia.</p>
+      <p>La <b>Cobertura por fecha</b>, la imagen de arriba, junta todos los diarios y muestra qué días no cubre ninguno. Sirve para decidir qué digitalizar.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="band paper" id="hem-escritorio">
+<div class="wrap">
+  <h2>Cómo se conecta con la app de escritorio</h2>
+  <p>El Digitalizador tiene una sección <b>Hemeroteca web</b> en su menú con dos pantallas. Arriba de las dos va la misma barra: <b>Dirección</b> de la web, <b>Clave de carga</b> y <b>Conectar</b>. Al conectar dice cuántas publicaciones tiene el catálogo.</p>
+  <div class="two">
+    <div class="card glow">
+      <span class="badge">Sin clave</span>
+      <h3>Cobertura por fecha</h3>
+      <p>La misma tabla de años por meses de la web, dentro de la app, para elegir qué años o meses digitalizar.</p>
+      <ul>
+        <li>Se pueden marcar publicaciones para limitar el cálculo; ninguna marcada cuenta todas.</li>
+        <li>Clic en un mes: qué publicación cubre cada día.</li>
+      </ul>
+    </div>
+    <div class="card glow">
+      <span class="badge">Necesita la clave de carga</span>
+      <h3>Subir digitalizados</h3>
+      <ol>
+        <li>Elegí la <b>Carpeta</b>: la de un día, la de un mes (<code>03-Marzo</code>) o la de un año. Se buscan los PDF del día que arma el Nomenclador, <code>Diario_AAAAMMDD.pdf</code>, también en subcarpetas.</li>
+        <li>Elegí la <b>Publicación</b> del catálogo y tocá <b>Analizar</b>. La app pregunta a la web qué días ya tiene y muestra cuántos son nuevos.</li>
+        <li>Tocá <b>Subir los días nuevos</b> y confirmá. Al terminar dice cuántos días subió.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="split mt-l">
+    <div>
+      <h3>Lo que pasa por debajo</h3>
+      <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>La app pide</th><th>Para qué</th></tr></thead>
+        <tbody>
+          <tr><td><code>GET /api/publicaciones</code></td><td>El catálogo, con el código de cada diario.</td></tr>
+          <tr><td><code>GET /api/cobertura</code></td><td>La tabla de cobertura y el detalle por mes.</td></tr>
+          <tr><td><code>GET …/ejemplares?desde=&amp;hasta=</code></td><td>Qué días ya están, para subir solo los nuevos.</td></tr>
+          <tr><td><code>PUT …/ejemplares/AAAA-MM-DD</code></td><td>Sube el PDF de un día con la clave de carga.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+    <div>
+      <div class="callout">
+        <p><b>Nunca se pisa nada.</b> Si ese día ya tiene esa edición, de cualquier fuente, la web lo rechaza y dice qué hay. Cada día subido queda con la fuente <b>Digitalización propia</b> (sigla DIG) y aparece en las existencias y en la cobertura.</p>
+      </div>
+      <div class="callout">
+        <p><b>La clave de carga</b> la define quien administra el servidor y se escribe en la app junto a la dirección. Sin clave, la web no acepta subidas. Se guarda en la computadora en texto plano, como la clave de Gemini.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="band" id="codigo">
+<div class="wrap split">
+  <div>
+    <h2>La hemeroteca le pone el código a cada diario</h2>
+    <p>Cada publicación tiene un <b>código</b> que usan las otras apps en sus archivos y carpetas. La web es la única que lo define; las apps lo toman del catálogo.</p>
+    <ul>
+      <li>Solo letras y números, de 2 a 30. Sin guion bajo, porque en los nombres de archivo el <code>_</code> separa los datos.</li>
+      <li>Único sin distinguir mayúsculas: <code>ElNacional</code> y <code>ELNACIONAL</code> chocarían en Windows.</li>
+      <li>Se asigna solo al crear la publicación, a partir del nombre. Si ya existe, se le suma un número: <code>ElNacional2</code>.</li>
+    </ul>
+    <p class="note">Corregir un código no renombra los archivos ya nombrados con el anterior. Conviene revisarlo antes de empezar a fotografiar ese diario.</p>
+  </div>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Publicación</th><th>Código</th></tr></thead>
+    <tbody>
+      <tr><td>El Nacional</td><td><code>ElNacional</code></td></tr>
+      <tr><td>La Nación Argentina</td><td><code>LaNacionArgentina</code></td></tr>
+      <tr><td>La Nación</td><td><code>LaNacion</code></td></tr>
+      <tr><td>La Prensa</td><td><code>LaPrensa</code></td></tr>
+      <tr><td>The British Packet and Argentine News</td><td><code>BritishPacketAndArgentineNews</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+</section>
+
+<section class="band paper">
+<div class="wrap">
+  <h2>Lo que viene para la hemeroteca</h2>
+  <div class="three">
+    <article class="mode"><span class="tag plan">Planificado</span><h3>Archivos en la nube</h3><p>Los PDF y las fotos pasan a vivir en Nube Andes. La web revisa la nube cada cierto tiempo y, cuando el celular termina una edición, le avisa para que actualice su catálogo enseguida.</p></article>
+    <article class="mode"><span class="tag plan">Planificado</span><h3>Biblioteca del Congreso</h3><p>Una segunda fuente de descarga. La web está hecha para sumar sitios: el catálogo, las propuestas y la cola la toman sola.</p></article>
+    <article class="mode"><span class="tag plan">Planificado</span><h3>Ingreso con usuario</h3><p>Un solo usuario para la nube, la hemeroteca y las apps (Keycloak), con permisos por rol en lugar de la clave de carga compartida.</p></article>
+  </div>
+</div>
+</section>
+{% endblock %}

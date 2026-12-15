@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block titulo %}Fundamentos del proyecto{% endblock %}
+{% block contenido %}
+<section class="band top">
+<div class="wrap">
+  <p class="crumb"><a href="{{ url_for('ecosistema') }}">Ecosistema</a> › Fundamentos</p>
+  <h1>Proyecto de digitalización de diarios: fundamentación</h1>
+  <p class="lede">Digitalizar, seleccionar, identificar y clasificar los hechos informados en los diarios del país, para convertir el archivo en una base de conocimiento consultable y en tablas de investigación para cada hito histórico.</p>
+  <div class="ejes" aria-label="Los tres ejes de análisis">
+    <div class="glow"><b>Estructura</b>Economía, trabajo, tierra, comercio, población.</div>
+    <div class="glow"><b>Superestructura</b>Partidos políticos, sistema jurídico y legislativo, gobierno, fuerzas armadas y represivas.</div>
+    <div class="glow"><b>Formas de la conciencia</b>Religión, prensa y opinión pública, educación, cultura.</div>
+  </div>
+  <p class="meta">Los tres ejes con que se clasifican los hechos. El mismo marco ordena la taxonomía de la base de conocimiento y las tablas de investigación.</p>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap prose">
+  <h2>1. Antecedentes</h2>
+  <p>La biblioteca conserva colecciones de diarios impresos que son lentas de consultar, requieren manipulación manual y dependen del acceso físico al material. Este archivo es una fuente primaria valiosa, pero en su forma actual no se puede buscar, cruzar ni analizar a escala.</p>
+
+  <h2>2. Finalidad: formación política e ideológica</h2>
+  <p>La investigación no es un fin en sí mismo. Su finalidad es la <b>formación política e ideológica</b>: estudiar cómo contó la historia del país la prensa que expresa a distintos sectores de la población argentina, con sus correspondientes intereses de clase. En particular, los hechos más relevantes que definen cómo el país y la región fueron incorporados a las relaciones mercantiles capitalistas por los países centrales de Europa, donde se desarrollaron la propiedad privada y la burguesía como sector social que generó las condiciones para la reproducción de esas relaciones.</p>
+  <p>Cada investigación se organiza alrededor de un <b>hito</b>, nacional en un primer momento. Esto significa poner de relieve, sobre un acontecimiento histórico, las cinco corrientes políticas dominantes en el país. Se comienza por la corriente liberal, expresada en la prensa por los diarios <i>El Nacional</i>, <i>La Nación Argentina</i> y <i>La Nación</i>, este último aún hoy vigente, y se sigue con las otras corrientes y su prensa correspondiente. Varios equipos identifican los hechos que informó la prensa, quiénes participaron en ellos y qué se dijo sobre ellos, y luego clasifican esos hechos según los tres ejes de análisis de arriba. Así, el material llega a los grupos de estudio ya clasificado para este tipo de análisis.</p>
+
+  <h2>3. Objetivo general</h2>
+  <p>Digitalizar, seleccionar, identificar y clasificar los hechos informados en los diarios del país, para convertir el archivo en una base de conocimiento consultable y en tablas de investigación para cada hito histórico. Cada hito de la historia de la lucha de la clase trabajadora, y sus antecedentes, son agua potable para encarar las tareas actuales y futuras respecto de la transición hacia la autodeterminación de los pueblos: un mundo policéntrico, una comunidad de destino compartido. Saber de dónde venimos y quiénes somos es la base fundamental para trazar la ruta de ese destino común.</p>
+
+  <h2>4. Objetivos específicos</h2>
+  <ol>
+    <li><b>Digitalización:</b> capturar las páginas (fotografías o PDF) y transcribirlas a texto de forma automática.</li>
+    <li><b>Transcripción por nota:</b> obtener el texto organizado por nota periodística, en Markdown, con un archivo consolidado por mes.</li>
+    <li><b>Base de conocimiento:</b> dividir cada diario en notas y etiquetarlas con una taxonomía cerrada (categoría, región, tipo), junto con las personas, organizaciones, lugares y fechas que mencionan.</li>
+    <li><b>Tabla de identificación:</b> para cada hito, seleccionar solo los hechos vinculados a él, con citas textuales de la fuente.</li>
+    <li><b>Trabajo en equipo:</b> permitir que varias personas procesen distintos meses y diarios en paralelo, con los mismos criterios, y unir su trabajo sin duplicarlo.</li>
+    <li><b>Unificación de hitos, producción política propia:</b> la historia la escriben los que ganan; por lo tanto, sabemos que hay otra historia, la nuestra, negada bajo las capas de tierra que nos impuso la burguesía. Cada producción propia es la historia de nuestro pueblo, orientada a resolver el autocentramiento, cortar la dependencia imperialista y tener decisión propia sobre la base de nuestra identidad, para aportar a la comunidad mundial y aprender de ella desde ahí.</li>
+  </ol>
+
+  <h2>5. Organización del equipo</h2>
+  <p>El trabajo se reparte entre tres equipos, cada uno con una tarea y una entrega claras:</p>
+</div>
+<div class="wrap">
+  <div class="scroll">
+  <table class="stack">
+    <thead><tr><th>Equipo</th><th>Qué hace</th><th>Qué entrega</th></tr></thead>
+    <tbody>
+      <tr><td><b>PROCESADORES</b></td><td>Cada integrante toma algunos meses de un hito: ordena los archivos, los transcribe, arma una base de conocimiento y genera la tabla de identificación. Revisa la identificación y la corrige desde una mirada política crítica.</td><td>Un .zip con su base de conocimiento a ARCHIVO. La tabla y las transcripciones de cada mes a UNIFICADORES.</td></tr>
+      <tr><td><b>ARCHIVO</b></td><td>Importa el .zip de cada PROCESADOR en la base de conocimiento central. La app une las notas sin duplicarlas. Las variantes de nombres y las diferencias de taxonomía quedan aparte para revisar.</td><td>La base de conocimiento central, consultable.</td></tr>
+      <tr><td><b>UNIFICADORES</b></td><td>Reciben las tablas y las transcripciones de todos los PROCESADORES de un mismo hito. Arman la tabla de clasificación y después el archivo unificado de todo el hito.</td><td>El archivo unificado del hito, insumo para los grupos de estudio.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+<div class="wrap prose">
+  <p class="mt">Los hitos los define una línea política que se retroalimenta del proceso de investigación, en el que participan todos los sectores de la sociedad: desde una centralidad hacia las bases y desde las bases hacia la centralidad. Los meses se asignan para que nadie transcriba dos veces el mismo día. La coordinación también provee los recursos compartidos: el instalador y la clave de API paga que se usa para las tablas. Por ahora, el presupuesto pone límites a ese costo y a la ampliación del trabajo.</p>
+  <p>Todas las personas PROCESADORAS trabajan con <b>la misma taxonomía, los mismos prompts y la misma plantilla de tabla</b>. Vienen configurados en el instalador, así las notas de todos coinciden cuando ARCHIVO las une. La descripción de cada hito se guarda en la base de conocimiento y viaja en el .zip.</p>
+
+  <h2>6. Metodología y herramienta</h2>
+  <h3>6.1 La aplicación: <i>Digitalizador de textos en papel</i> (v2.0.0)</h3>
+  <p>Una aplicación de escritorio para Windows, hecha en Python, pensada para que personas sin formación técnica puedan llevar adelante todo el proceso. Se distribuye en un único instalador, y cada integrante sigue una guía paso a paso. El menú principal sigue el trabajo en etapas. <a href="{{ url_for('escritorio') }}">Ver la app de escritorio →</a></p>
+  <h3>6.2 Etapa 1: preparar archivos</h3>
+  <ul>
+    <li>Una carpeta por hito, una carpeta por mes, y un PDF (o una carpeta de fotos) por día, con la fecha en el nombre del archivo.</li>
+    <li>Herramientas para renombrar fotos en orden (con vista previa y deshacer), convertir imágenes a PDF y unificar PDF.</li>
+  </ul>
+  <h3>6.3 Etapa 2: transcribir</h3>
+  <ul>
+    <li>Un modelo de IA multimodal (Gemini, <code>gemini-3.5-flash-lite</code>) con su cuota gratuita. Cada integrante usa su propia clave personal, así que la transcripción no tiene costo.</li>
+    <li>Acepta PDF escaneados de páginas enteras, fotos tomadas en tiras verticales y PDF que ya traen texto, que no necesitan IA.</li>
+    <li>Las páginas se leen en franjas que siguen las columnas reales del diario, para no mezclar las notas.</li>
+    <li>Toda salida pasa por un <b>validador de repeticiones</b>. Quita el texto que el modelo repitió y marca los pasajes dudosos para revisarlos en lugar de borrarlos.</li>
+    <li>El resultado es un archivo Markdown por edición y un consolidado por mes. Si el proceso se corta, sigue donde quedó.</li>
+    <li>Las transcripciones y las tablas se agregan a una <b>cola de trabajos</b> (hasta tres) que corre en segundo plano, así se puede seguir usando el resto de la app. Si se agota la cuota gratuita, un aviso permite seguir con otro modelo u otra clave.</li>
+  </ul>
+  <h3>6.4 Etapa 3: base de conocimiento</h3>
+  <ol>
+    <li><b>Segmentar</b> (sin IA): un segmento por nota completa. Se unen las notas que continúan en otra página y se marcan las secciones fijas (almanaque, precios, horarios).</li>
+    <li><b>Clasificar</b> (IA): una categoría principal y hasta tres secundarias de la taxonomía cerrada, más región y tipo.</li>
+    <li><b>Entidades</b> (IA): personas con el cargo que les da el texto, organizaciones, sujetos colectivos, lugares y fechas. Se descarta lo que no está escrito en la nota.</li>
+    <li><b>Escribir la base:</b> una nota Markdown por cada nota del diario, más notas para las entidades que se repiten y para los hitos. Obsidian es opcional: la base es una carpeta común de archivos de texto.</li>
+  </ol>
+  <p>Lo ya procesado nunca se vuelve a mandar a la IA, y las notas que agregan a mano quienes investigan se conservan cuando se vuelve a procesar la base.</p>
+  <h3>6.5 Etapa 4: tabla de identificación</h3>
+  <p>Para cada hito, la app arma la pestaña IDENTIFICADOR de la plantilla Excel del equipo. Su fuente puede ser la base de conocimiento o un consolidado mensual.</p>
+  <ul>
+    <li>La descripción del hito funciona como filtro. La escribe cada integrante, o la propone la IA para que la revise.</li>
+    <li><b>Solo entran los hechos vinculados al hito.</b> Cada hecho tiene que venir con una frase textual de la nota que muestre el vínculo; si no, se descarta.</li>
+    <li>Las notas sin valor para la investigación se descartan <b>antes</b> de consultar a la IA: alquileres, avisos, lotería, remates, folletines, poemas, teatro, defunciones, crónicas policiales, humor. En <i>La Nación</i> de enero de 1870, así quedaron afuera 420 de 740 notas.</li>
+    <li>Las citas textuales se verifican contra el texto de la fuente. Los hechos fuertemente relacionados con el hito se marcan en amarillo, con un comentario que explica por qué. Son una sugerencia para quien investiga, no una conclusión.</li>
+    <li>Esta etapa usa DeepSeek, un modelo pago que comparte el equipo. La app muestra el costo de cada tabla en dólares y en pesos.</li>
+  </ul>
+  <p>Cada proceso (transcripción, base de conocimiento, tabla) tiene su propio modelo de IA, que se configura por separado.</p>
+
+  <h2>7. Fundamentación</h2>
+  <ul>
+    <li><b>Formación:</b> trabajar con fuentes primarias, clasificadas por estructura, superestructura y formas de la conciencia, convierte el archivo en material de estudio para la formación política e ideológica.</li>
+    <li><b>Preservación:</b> el papel se deteriora; la versión digital resguarda el contenido.</li>
+    <li><b>Acceso:</b> el texto digitalizado se puede buscar y compartir sin manipular los originales.</li>
+    <li><b>Trabajo colectivo:</b> repartir el trabajo entre PROCESADORES, ARCHIVO y UNIFICADORES permite cubrir en paralelo un hito que abarca meses de varios diarios, con criterios compartidos.</li>
+    <li><b>Viabilidad:</b> modelos gratuitos para la mayor parte del proceso, un modelo de bajo costo solo donde aporta valor, y herramientas propias hacen que el proyecto sea sostenible con recursos mínimos.</li>
+    <li><b>Trazabilidad:</b> cada hecho de las tablas remite a su nota y al texto literal del que proviene.</li>
+  </ul>
+
+  <h2>8. Resultados esperados</h2>
+  <ul>
+    <li>Un corpus de diarios transcripto a Markdown, organizado por mes, edición y nota.</li>
+    <li>Una base de conocimiento compartida, clasificada con una taxonomía común y enlazada por personas, organizaciones y lugares.</li>
+    <li>Para cada hito, tablas de identificación y un archivo unificado que sirven como material de estudio para la formación.</li>
+  </ul>
+
+  <h2>9. Próximos pasos</h2>
+  <ul>
+    <li>Una nota por hecho en la base de conocimiento, enlazada a su nota del diario y a las personas, lugares y organizaciones involucradas.</li>
+    <li>La pestaña CLASIFICADOR de la tabla de investigación, armada a partir de los hechos clasificados.</li>
+    <li>Una distribución más simple: evitar los avisos de seguridad de Windows, o una versión web que el equipo pueda usar sin instalar nada.</li>
+  </ul>
+</div>
+</section>
+{% endblock %}

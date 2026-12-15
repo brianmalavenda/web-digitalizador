@@ -5,8 +5,8 @@
 <div class="wrap">
   <p class="crumb"><a href="{{ url_for('ecosistema') }}">Ecosistema</a> › App Android</p>
   <h1>Captura Andes: fotografiar un diario página por página</h1>
-  <p class="lede">La app de Android con la que se fotografía cada edición en la biblioteca. Primero la carátula, después cada página en una grilla, y cada foto se aprueba o se descarta en el momento. Las fotos quedan con su nombre final y ordenadas en carpetas por diario y fecha, sin renombrar nada a mano.</p>
-  <p class="meta">Versión 1, en pruebas · Android 8 o más nuevo · capturas tomadas en un OPPO A40 con datos de ejemplo</p>
+  <p class="lede">La app de Android con la que se fotografía cada edición en la biblioteca. Primero la carátula, después cada página en una grilla, y cada foto se aprueba o se descarta en el momento. Las fotos quedan con su nombre final, ordenadas en carpetas por diario y fecha, y suben solas a Nube Andes, sin renombrar nada a mano.</p>
+  <p class="meta">Android 8 o más nuevo · capturas tomadas en un OPPO A40 con datos de ejemplo</p>
   <div class="trio">
     <figure class="telf"><div class="tel glow"><img src="{{ url_for('static', filename='img/android/07_caratula_referencia.webp') }}" width="540" height="1083" alt="Pantalla de la carátula: guía de encuadre sobre la cámara y una foto de ejemplo con la fecha en el centro"></div><figcaption>1. La carátula, con la fecha en el centro</figcaption></figure>
     <figure class="telf"><div class="tel glow"><img src="{{ url_for('static', filename='img/android/14_avance.webp') }}" width="540" height="1083" alt="Grilla de 3 por 3 sobre una página de diario de ejemplo, con la celda 1-1 aprobada y la 1-2 marcada"></div><figcaption>2. La página, foto por foto en su grilla</figcaption></figure>
@@ -29,7 +29,7 @@
       <li><h3>Escribí tu nombre y la dirección de la hemeroteca</h3><p>Tu nombre queda registrado en cada sesión. La dirección es la de la Web Hemeroteca, por ejemplo <code>http://192.168.1.36:8000</code> en la red de la biblioteca.</p></li>
       <li><h3>Tocá Probar conexión y después Guardar</h3><p>Si conecta, dice cuántos diarios trae el catálogo: <i>✓ Conectado: 16 diarios</i>. Sin conexión, la app sigue funcionando con el último catálogo que bajó.</p></li>
     </ol>
-    <div class="callout"><p><b>Instalación.</b> Mientras la app está en pruebas se instala desde la computadora del equipo con el celular conectado por cable. Hace falta Android 8 o más nuevo.</p></div>
+    <div class="callout"><p><b>Instalación.</b> La app funciona en cualquier celular con Android 8 o más nuevo.</p></div>
   </div>
   <figure class="telf"><div class="tel"><img src="{{ url_for('static', filename='img/android/02_configuracion.webp') }}" width="540" height="1083" loading="lazy" alt="Configuración con nombre, dirección de la hemeroteca y el mensaje Conectado: 16 diarios"></div><figcaption>Configuración conectada a la hemeroteca</figcaption></figure>
 </div>
@@ -187,19 +187,18 @@ ElNacional_18530514_M_p01_3-3_0010.jpg</pre>
 <section class="band" id="nube">
 <div class="wrap">
   <h2>Sincronización con Nube Andes</h2>
-  <p>La misma estructura de carpetas es la que va a tener la nube: <code>Nube Andes/Capturas/ElNacional/1853/05/14/</code>. Así, quien procesa encuentra cada edición en su lugar apenas se fotografía, sin zips por mensajería.</p>
+  <p>La nube tiene la misma estructura de carpetas que el celular: <code>Nube Andes/Capturas/ElNacional/1853/05/14/</code>. Así, quien procesa encuentra cada edición en su lugar apenas se fotografía, sin zips por mensajería.</p>
   <div class="two">
     <div class="card">
-      <span class="tag ok">Hoy, en la versión 1</span>
-      <h3>Las fotos quedan en el celular</h3>
+      <span class="tag ok">En el celular</span>
+      <h3>Una copia ordenada mientras se trabaja</h3>
       <ul>
-        <li>Ordenadas en <code>Android/data/com.andes.captura/files/Capturas/</code>, con la misma estructura de carpetas.</li>
-        <li>Se copian a la computadora conectando el celular por cable.</li>
+        <li>Las fotos esperan en <code>Android/data/com.andes.captura/files/Capturas/</code>, con la misma estructura de carpetas, hasta que la nube confirma que las recibió.</li>
         <li>Las descartadas en la revisión se borran; las reemplazadas al repetir quedan en <code>descartadas/</code>.</li>
       </ul>
     </div>
     <div class="card glow">
-      <span class="tag plan">Próxima versión</span>
+      <span class="tag ok">En la nube</span>
       <h3>Subida automática a la nube</h3>
       <ul>
         <li>Cada foto aprobada se sube sola a Nube Andes, a su carpeta, mientras se sigue fotografiando.</li>

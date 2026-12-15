@@ -57,13 +57,13 @@
 </header>
 
 <nav class="scroll" aria-label="Secciones de la app de escritorio">
-  <a href="#menu">El menú</a><a href="#que-hace">Qué hace</a><a href="#como-se-usa">Cómo se usa</a><a href="#resultado">El resultado</a><a href="#instalar">Instalarlo</a><a href="#clave">Clave de Gemini</a><a href="#ajustes">Configuración</a><a href="#limites">A tener en cuenta</a>
+  <a href="#menu">El menú</a><a href="#que-hace">Qué hace</a><a href="#como-se-usa">Cómo se usa</a><a href="#resultado">El resultado</a><a href="#seguimiento">Historial y costos</a><a href="#instalar">Instalarlo</a><a href="#clave">Clave de Gemini</a><a href="#ajustes">Configuración</a><a href="#limites">A tener en cuenta</a>
 </nav>
 
 <section class="band" id="menu">
 <div class="wrap">
   <h2>El menú sigue el trabajo en cinco momentos</h2>
-  <p>La versión 2.0.0 agrupa todo en cinco secciones. La última conecta la app con la hemeroteca web.</p>
+  <p>La versión 3.0.0 agrupa todo en cinco secciones. La última conecta la app con la hemeroteca web. La pantalla de inicio resume, además, los hitos trabajados y lo que se consumió de IA en el mes.</p>
   <div class="menu5">
     <div><b>Preparar archivos</b>Ordenar y preparar las fotos y los PDF antes de transcribirlos.</div>
     <div><b>Transcribir</b>PDF o fotos a Markdown, consolidado del mes y revisión de repeticiones.</div>
@@ -126,7 +126,7 @@
         <p>Una subcarpeta por día dentro de la del mes, por ejemplo <code>1878-Campaña al desierto\Abril\10</code>, <code>\17</code>, <code>\20</code>…</p></li>
       <li><h3>Transcribí con Imagen a texto</h3>
         <p>Elegí la carpeta del mes como <b>carpeta de origen</b> y una <b>carpeta de destino</b>. Debajo del origen el programa dice cuántos días encontró. Dejá activado “Saltear carátula” y tocá <b>Agregar a la cola</b>.</p>
-        <p>El trabajo aparece en el panel <b>Trabajos</b>, a la derecha, con su avance. Mientras corre podés volver al menú y seguir con otra cosa, por ejemplo el Nomenclador. Se pueden encolar hasta tres trabajos, entre transcripciones y tablas, y se hacen de a uno.</p>
+        <p>El trabajo aparece en el panel <b>Trabajos</b>, a la derecha, con su avance. Mientras corre podés volver al menú y seguir con otra cosa, por ejemplo el Nomenclador. La cola admite hasta ocho trabajos (ordenar fotos, transcripciones, tablas y base de conocimiento) y corre varios a la vez: dos por defecto, hasta cuatro.</p>
         <p>Cada día se guarda apenas termina. Con “Saltear ediciones ya procesadas” activado, si se corta o se cancela podés volver a agregarlo a la cola y retoma donde quedó.</p></li>
       <li><h3>Revisá el resultado</h3>
         <p>Tocá <b>Abrir carpeta de destino</b>. Leé el Markdown de cada día contra las fotos, sobre todo los empalmes entre fotos y los finales de columna. El archivo <code>registro.log</code> guarda el mapa de tiras que armó la IA, útil para ver dónde se equivocó el recorrido.</p></li>
@@ -138,6 +138,9 @@
     </div>
     <div class="callout">
       <p><b>Qué es una tira.</b> Las fotos se sacan de arriba hacia abajo sobre una misma franja de la página, que abarca 2 o 3 columnas impresas. La IA lee cada columna completa a través de todas las fotos de su tira y recién después pasa a la de al lado.</p>
+    </div>
+    <div class="callout">
+      <p><b>Avisos aunque estés en otra ventana.</b> Cuando un trabajo termina, se detiene o necesita que revises algo, aparece una tarjeta en la esquina de la pantalla y el botón de la app parpadea en la barra de tareas. Un trabajo que espera tu revisión no ocupa lugar en la cola: sigue solo apenas lo aprobás.</p>
     </div>
     <div class="callout">
       <p><b>Cancelar es seguro.</b> “Cancelar”, en la tarjeta del trabajo, termina la consulta en curso y guarda lo ya transcripto; un día interrumpido queda marcado como transcripción parcial.</p>
@@ -186,7 +189,32 @@ Entraron ayer al puerto tres buques procedentes de Montevideo…
 </div>
 </section>
 
-<section class="band" id="instalar">
+<section class="band" id="seguimiento">
+<div class="wrap">
+  <h2>Cada hito tiene su historial y cada consulta a la IA su costo</h2>
+  <p>La app anota lo que se hizo con cada hito y cada consulta a la IA, en la carpeta de configuración de cada persona. Así se sabe qué falta y cuánto cuesta.</p>
+  <div class="two">
+    <div class="card glow">
+      <h3>Historial de hitos</h3>
+      <ul>
+        <li>Cada paso (ordenar, nomenclador, PDF, transcripción, revisión de repeticiones, tablas y base de conocimiento) lleva un campo <b>Hito</b>. Se elige uno ya trabajado o se escribe uno nuevo, y queda puesto en todas las pantallas.</li>
+        <li>Al terminar, el paso queda anotado con la fecha, qué se hizo, el resultado y la carpeta o el archivo.</li>
+        <li>La pantalla <b>Historial de hitos</b> muestra una matriz de hitos por pasos, con cuántas veces se hizo cada uno y la última actividad. Al elegir un hito se ve su detalle y lo que le falta; doble clic abre la carpeta o el archivo.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Consumo y costos de la IA</h3>
+      <ul>
+        <li>Cada solicitud a Gemini o DeepSeek queda registrada, con reintentos, errores y pruebas de conexión incluidos: datos enviados y recibidos, tokens y costo en dólares y en pesos del momento.</li>
+        <li>La pantalla <b>Consumo y costos de la IA</b> agrupa por día, semana, mes, sesión, proceso o modelo, para el período que se elija, y exporta a CSV para Excel.</li>
+        <li>Al abrir la app se actualiza la cotización del dólar, para pasar a pesos lo que se gasta en la sesión.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="band paper" id="instalar">
 <div class="wrap">
   <h2>Instalarlo lleva dos minutos y no pide permisos de administrador</h2>
   <p>Funciona en Windows 10 y 11 de 64 bits. No hace falta instalar Python ni nada más. Hay dos formas; usá una sola.</p>
@@ -194,7 +222,7 @@ Entraron ayer al puerto tres buques procedentes de Montevideo…
     <div class="card pick glow">
       <span class="badge">Recomendada</span>
       <h3>Instalador</h3>
-      <p>Archivo <code>Digitalizador-2.0.0-instalador.exe</code>.</p>
+      <p>Archivo <code>Digitalizador-3.0.0-instalador.exe</code>.</p>
       <ol>
         <li>Abrí el archivo y seguí los pasos (está en español).</li>
         <li>Queda un acceso en el <b>escritorio</b> y en el <b>menú Inicio</b>, junto con el LEEME.</li>
@@ -204,7 +232,7 @@ Entraron ayer al puerto tres buques procedentes de Montevideo…
     <div class="card">
       <span class="badge">Sin instalar</span>
       <h3>Versión portable</h3>
-      <p>Archivo <code>Digitalizador-2.0.0-portable.zip</code>.</p>
+      <p>Archivo <code>Digitalizador-3.0.0-portable.zip</code>.</p>
       <ol>
         <li>Clic derecho sobre el .zip → <b>Extraer todo…</b> en una carpeta tuya, por ejemplo Documentos. No lo abras desde adentro del .zip: no funciona.</li>
         <li>Entrá a la carpeta <code>Digitalizador</code> y abrí <code>Digitalizador.exe</code>.</li>
@@ -218,7 +246,7 @@ Entraron ayer al puerto tres buques procedentes de Montevideo…
 </div>
 </section>
 
-<section class="band paper" id="clave">
+<section class="band" id="clave">
 <div class="wrap split">
   <div>
     <h2>Cada persona usa su propia clave de Gemini</h2>
@@ -241,7 +269,7 @@ Entraron ayer al puerto tres buques procedentes de Montevideo…
 </div>
 </section>
 
-<section class="band" id="ajustes">
+<section class="band paper" id="ajustes">
 <div class="wrap">
   <h2>La configuración viene lista; estos son los ajustes que más se tocan</h2>
   <p>Todo está en el botón ⚙. “Restaurar valores por defecto” vuelve a la configuración original.</p>
@@ -256,7 +284,9 @@ Entraron ayer al puerto tres buques procedentes de Montevideo…
       <tr><td>Imágenes</td><td>Resolución del PDF (DPI)</td><td>Detalle con que se lee un PDF escaneado: más DPI, más consumo.</td></tr>
       <tr><td>Solicitudes</td><td>Pausa entre páginas (s)</td><td>Ayuda a no pasar el límite de la cuota gratuita.</td></tr>
       <tr><td>Solicitudes</td><td>Reintentos máximos</td><td>Cuántas veces se reintenta una página que falló.</td></tr>
+      <tr><td>Solicitudes</td><td>Trabajos simultáneos</td><td>Cuántos trabajos de la cola corren a la vez, de 1 a 4. Con la cuota gratuita conviene 1 o 2.</td></tr>
       <tr><td>Solicitudes</td><td>Temperatura</td><td>0 a 2. Más bajo, transcripción más literal.</td></tr>
+      <tr><td>Tabla</td><td>Precios y cotización del dólar</td><td>Con qué se calcula el costo de cada consulta en dólares y en pesos.</td></tr>
       <tr><td>Prompts</td><td>Editar / Restaurar original</td><td>Las instrucciones que recibe la IA, una por modo. Se abren en el Bloc de notas; guardá y cerrá para aplicarlas.</td></tr>
     </tbody>
   </table>
@@ -264,7 +294,7 @@ Entraron ayer al puerto tres buques procedentes de Montevideo…
 </div>
 </section>
 
-<section class="band paper" id="limites">
+<section class="band" id="limites">
 <div class="wrap split">
   <div>
     <h2>A tener en cuenta: la transcripción hay que revisarla</h2>
@@ -272,6 +302,15 @@ Entraron ayer al puerto tres buques procedentes de Montevideo…
     <p>Qué ayuda: fotos nítidas y derechas, una tira de 2 o 3 columnas por serie de fotos, la carátula siempre como <code>_0001</code> y la esquina superior izquierda como <code>_0002</code>.</p>
   </div>
   <details open>
+    <summary>Novedades de la versión 3.0.0</summary>
+    <ul>
+      <li><b>Historial de hitos</b>: cada paso queda anotado por hito, con una matriz de hitos por pasos que muestra lo hecho y lo que falta.</li>
+      <li><b>Consumo y costos de la IA</b>: cada consulta queda registrada, con datos, tokens y costo en dólares y en pesos.</li>
+      <li><b>Trabajos en paralelo</b>: la cola corre varios trabajos a la vez, y ordenar fotos y la base de conocimiento también van a la cola.</li>
+      <li><b>Revisión a mitad de camino</b> y <b>avisos</b> en la esquina de la pantalla cuando un trabajo termina o te necesita.</li>
+    </ul>
+  </details>
+  <details>
     <summary>Novedades de la versión 2.0.0</summary>
     <ul>
       <li><b>Cola de trabajos</b>: las transcripciones y las tablas de identificación y de clasificación corren en segundo plano, hasta tres en cola, y la app sigue libre para el resto de las tareas.</li>

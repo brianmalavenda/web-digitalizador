@@ -57,8 +57,8 @@
   <p>Todas las personas PROCESADORAS trabajan con <b>la misma taxonomía, los mismos prompts y la misma plantilla de tabla</b>. Vienen configurados en el instalador, así las notas de todos coinciden cuando ARCHIVO las une. La descripción de cada hito se guarda en la base de conocimiento y viaja en el .zip.</p>
 
   <h2>6. Metodología y herramienta</h2>
-  <h3>6.1 La aplicación: <i>Digitalizador de textos en papel</i> (v2.0.0)</h3>
-  <p>Una aplicación de escritorio para Windows, hecha en Python, pensada para que personas sin formación técnica puedan llevar adelante todo el proceso. Se distribuye en un único instalador, y cada integrante sigue una guía paso a paso. El menú principal sigue el trabajo en etapas. <a href="{{ url_for('escritorio') }}">Ver la app de escritorio →</a></p>
+  <h3>6.1 La aplicación: <i>Digitalizador de textos en papel</i> (v3.0.0)</h3>
+  <p>Una aplicación de escritorio para Windows, hecha en Python, pensada para que personas sin formación técnica puedan llevar adelante todo el proceso. Se distribuye en un único instalador, y cada integrante sigue una guía paso a paso. El menú principal sigue el trabajo en etapas, y cada paso queda anotado en el <b>historial del hito</b>, que muestra lo hecho y lo que falta. <a href="{{ url_for('escritorio') }}">Ver la app de escritorio →</a></p>
   <h3>6.2 Etapa 1: preparar archivos</h3>
   <ul>
     <li>Una carpeta por hito, una carpeta por mes, y un PDF (o una carpeta de fotos) por día, con la fecha en el nombre del archivo.</li>
@@ -71,7 +71,7 @@
     <li>Las páginas se leen en franjas que siguen las columnas reales del diario, para no mezclar las notas.</li>
     <li>Toda salida pasa por un <b>validador de repeticiones</b>. Quita el texto que el modelo repitió y marca los pasajes dudosos para revisarlos en lugar de borrarlos.</li>
     <li>El resultado es un archivo Markdown por edición y un consolidado por mes. Si el proceso se corta, sigue donde quedó.</li>
-    <li>Las transcripciones y las tablas se agregan a una <b>cola de trabajos</b> (hasta tres) que corre en segundo plano, así se puede seguir usando el resto de la app. Si se agota la cuota gratuita, un aviso permite seguir con otro modelo u otra clave.</li>
+    <li>Las transcripciones, las tablas, el ordenamiento de fotos y la base de conocimiento se agregan a una <b>cola de trabajos</b> que corre varios a la vez en segundo plano, así se puede seguir usando el resto de la app. Un aviso en la pantalla indica cuándo un trabajo termina o necesita revisión, y si se agota la cuota gratuita permite seguir con otro modelo u otra clave.</li>
   </ul>
   <h3>6.4 Etapa 3: base de conocimiento</h3>
   <ol>
@@ -89,8 +89,9 @@
     <li>Las notas sin valor para la investigación se descartan <b>antes</b> de consultar a la IA: alquileres, avisos, lotería, remates, folletines, poemas, teatro, defunciones, crónicas policiales, humor. En <i>La Nación</i> de enero de 1870, así quedaron afuera 420 de 740 notas.</li>
     <li>Las citas textuales se verifican contra el texto de la fuente. Los hechos fuertemente relacionados con el hito se marcan en amarillo, con un comentario que explica por qué. Son una sugerencia para quien investiga, no una conclusión.</li>
     <li>Esta etapa usa DeepSeek, un modelo pago que comparte el equipo. La app muestra el costo de cada tabla en dólares y en pesos.</li>
+    <li>La pestaña <b>CLASIFICADOR</b> se arma a partir de la tabla de identificación y de la línea política del hito: la IA propone los ejes del período y agrupa en cada uno los hechos que lo componen.</li>
   </ul>
-  <p>Cada proceso (transcripción, base de conocimiento, tabla) tiene su propio modelo de IA, que se configura por separado.</p>
+  <p>Cada proceso (transcripción, base de conocimiento, tabla) tiene su propio modelo de IA, que se configura por separado. Cada consulta queda registrada en una <b>auditoría de consumo y costos</b>, por día, proceso o modelo.</p>
 
   <h2>7. Fundamentación</h2>
   <ul>
@@ -109,12 +110,6 @@
     <li>Para cada hito, tablas de identificación y un archivo unificado que sirven como material de estudio para la formación.</li>
   </ul>
 
-  <h2>9. Próximos pasos</h2>
-  <ul>
-    <li>Una nota por hecho en la base de conocimiento, enlazada a su nota del diario y a las personas, lugares y organizaciones involucradas.</li>
-    <li>La pestaña CLASIFICADOR de la tabla de investigación, armada a partir de los hechos clasificados.</li>
-    <li>Una distribución más simple: evitar los avisos de seguridad de Windows, o una versión web que el equipo pueda usar sin instalar nada.</li>
-  </ul>
 </div>
 </section>
 {% endblock %}
